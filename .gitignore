@@ -1,76 +1,28 @@
-# Byte-compiled / optimized / DLL files
+# Environment and secrets
+.env
+.env.local
+*.ps1
+!setup.ps1
+
+# Python
 __pycache__/
 *.py[cod]
 *$py.class
-
-# Virtual environment
+*.so
+.Python
 venv/
-phc/
-/phc/
-.env/
-.venv/
-ENV/
 env/
-pip-wheel-metadata/
-*.egg-info/
-.eggs/
+ENV/
 
-# PyInstaller
-*.spec
-dist/
-build/
-
-# Flask cache and debug
-instance/
-*.log
-*.pot
-*.mo
-
-# dotenv environment variables
-.env
-.env.*
-
-# Pytest
-.cache/
-.pytest_cache/
-
-# mypy / coverage / profiling
-.mypy_cache/
-.coverage
-coverage.xml
-htmlcov/
-.prof
-
-# VSCode
+# IDE
 .vscode/
-
-# macOS
-.DS_Store
-
-# Python packaging
-*.egg
-MANIFEST
-
-# Backup files
-*.bak
+.idea/
 *.swp
 *.swo
 
-# Jupyter Notebooks
-.ipynb_checkpoints/
+# OS
+.DS_Store
+Thumbs.db
 
-# Database
-*.sqlite3
-*.db
-
-# Gunicorn / Uvicorn / other server logs
-gunicorn.log
-
-
-app/generated_pdfs/*
-app/generated_pdfs/
-app/generated_pdfs*
-
-app/generated_maps/*
-app/generated_maps/
-app/generated_maps*
+# Logs
+*.log

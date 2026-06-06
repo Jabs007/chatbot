@@ -1,0 +1,345 @@
+{
+  "PHC PERFORMANCE DASHBOARD CONTEXT GUIDE": {
+    "1. Feature Page": {
+      "Page Purpose": "To provide a high-level, real-time snapshot of the three most critical health system performance areas: Revenue Tracking & Claims, Tracer Drugs Availability, and Human Resource Presence Ratio.",
+      "Visualizations": [
+        {
+          "Title": "Revenue Tracking & Claims(%)",
+          "Chart Type": "Metric card",
+          "Description": "Displays the overall percentage performance in revenue tracking and claims processing."
+        },
+        {
+          "Title": "Revenue Tracking & Claims Trend",
+          "Chart Type": "Line chart",
+          "Description": "Shows the month-to-month performance fluctuations in revenue tracking and claims."
+        },
+        {
+          "Title": "Revenue Tracking & Claims Distribution(%)",
+          "Chart Type": "Thematic map",
+          "Description": "Visualizes subcounty performance using the color key (Green, Yellow, Red) to easily identify well-performing and underperforming regions."
+        },
+        {
+          "Title": "Revenue and Tracking Claims",
+          "Chart Type": "Table",
+          "Description": "Shows the availability and performance of revenue tracking and claims across government and other facilities.",
+          "Metrics": ["SHA Claims", "Revenue Tracking", "SHA Contracting"]
+        },
+        {
+          "Title": "Tracer Drugs Availability (%)",
+          "Chart Type": "Metric card",
+          "Description": "Shows the overall availability of essential (tracer) drugs across health facilities."
+        },
+        {
+          "Title": "Tracer Drugs Availability Trend",
+          "Chart Type": "Trend line",
+          "Description": "Illustrates monthly changes in tracer drug availability."
+        },
+        {
+          "Title": "Tracer Drugs Availability Distribution(%)",
+          "Chart Type": "Thematic map",
+          "Description": "Shows subcounty performance, indicating where essential tracer drugs are adequately available."
+        },
+        {
+          "Title": "Tracer Drug Components",
+          "Chart Type": "Table",
+          "Description": "Lists the availability of specific tracer drugs across government and other facilities, showing performance levels for each supply item."
+        },
+        {
+          "Title": "HR Presence Ratio (%)",
+          "Chart Type": "Metric card",
+          "Description": "Shows the percentage of health staff present during the reporting period."
+        },
+        {
+          "Title": "HR Presence Ratio Trend",
+          "Chart Type": "Line chart",
+          "Description": "Illustrates the month-by-month availability of human resources during the reporting period."
+        },
+        {
+          "Title": "Health Workforce Distribution",
+          "Chart Type": "Thematic map",
+          "Description": "Visualizes staff presence and availability across subcounties."
+        },
+        {
+          "Title": "Human Resource Metrics",
+          "Chart Type": "Table",
+          "Description": "Compares the presence ratio of human resource staff between government and other facilities."
+        }
+      ]
+    },
+    "2. Overview": {
+      "Page Purpose": "Provides a high-level summary of the overall performance of Primary Health Care (PHC) systems.",
+      "Visualizations": [
+        {
+          "Title": "PHC Capacity Trend (%)",
+          "Chart Type": "Multi-line trend chart",
+          "Description": "Tracks the monthly performance percentage of five key PHC system pillars: Human Resources, Data Systems, Commodities, Leadership, and Infrastructure."
+        },
+        {
+          "Title": "Service Coverage Trend (%)",
+          "Chart Type": "Multi-line trend chart",
+          "Description": "Tracks the monthly coverage rates for specific key health services: Immunization, Skilled Birth Attendance, Antenatal Care (ANC), Cervical Cancer Screening, and Child Welfare Clinic (CWC) Growth Monitoring."
+        },
+        {
+          "Title": "Facilities Assessed by Ownership",
+          "Chart Type": "Stacked bar chart",
+          "Description": "Shows the number or proportion of health facilities that have undergone a performance assessment, categorized by ownership type."
+        },
+        {
+          "Title": "Facilities Assessed by Level",
+          "Chart Type": "Stacked bar chart",
+          "Description": "Shows the number or proportion of health facilities that have undergone a performance assessment, categorized by their service level."
+        }
+      ]
+    },
+    "3. Financial Management": {
+      "Page Purpose": "Presents the performance of financial processes within Primary Health Care (PHC) systems.",
+      "Visualizations": [
+        {
+          "Title": "Finance Performance Trend (%)",
+          "Chart Type": "Line chart",
+          "Description": "Shows the monthly trend of the overall financial performance."
+        },
+        {
+          "Title": "Financial Performance by Subcounty (%)",
+          "Chart Type": "Thematic map",
+          "Description": "Visualizes the composite financial performance score for each subcounty."
+        },
+        {
+          "Title": "Finance by Level of Care (%)",
+          "Chart Type": "Multi-line chart",
+          "Description": "Compares the trend of the composite financial performance score across different facility levels."
+        },
+        {
+          "Title": "Finance by Ownership (%)",
+          "Chart Type": "Multi-line chart",
+          "Description": "Compares the trend of the composite financial performance score across different ownership types."
+        },
+        {
+          "Title": "Finance Components",
+          "Chart Type": "Table",
+          "Description": "A table comparing performance percentages for specific financial domains across ownership types."
+        }
+      ]
+    },
+    "4. Commodities": {
+      "Page Purpose": "Presents an overview of the availability and management of essential medical commodities within PHC facilities.",
+      "Visualizations": [
+        {
+          "Title": "Commodity Performance Trend (%)",
+          "Chart Type": "Line chart",
+          "Description": "Shows the monthly trend of overall commodity performance."
+        },
+        {
+          "Title": "Commodity Availability by Subcounty (%)",
+          "Chart Type": "Thematic map",
+          "Description": "Displays the overall commodity availability performance for each subcounty."
+        },
+        {
+          "Title": "By Authority (%)",
+          "Chart Type": "Multi-line chart",
+          "Description": "Compares the monthly trend of overall commodity performance across different managing authorities."
+        },
+        {
+          "Title": "By Level of Care (%)",
+          "Chart Type": "Multi-line chart",
+          "Description": "Compares the monthly trend of overall commodity performance across different facility levels."
+        },
+        {
+          "Title": "Commodities",
+          "Chart Type": "Table",
+          "Description": "Shows the availability percentage for each specific tracer drug across ownership types."
+        }
+      ]
+    },
+    "5. Commodities – Diagnostic Supplies": {
+      "Page Purpose": "To monitor the availability and distribution of diagnostic supplies required for diagnostic testing.",
+      "Visualizations": [
+        {
+          "Title": "Diagnostic Supplies Trend (%)",
+          "Chart Type": "Line chart",
+          "Description": "Shows the monthly trend of the overall availability rate for all key diagnostic supplies."
+        },
+        {
+          "Title": "Diagnostic Supplies by Subcounty (%)",
+          "Chart Type": "Thematic map",
+          "Description": "Displays the overall diagnostic supply availability rate for each subcounty."
+        },
+        {
+          "Title": "By Authority (%)",
+          "Chart Type": "Multi-line chart",
+          "Description": "Compares the trend of diagnostic supply availability across different ownership types."
+        },
+        {
+          "Title": "By Level of Care (%)",
+          "Chart Type": "Multi-line chart",
+          "Description": "Compares the trend of diagnostic supply availability across different facility levels."
+        },
+        {
+          "Title": "Diagnostic Supplies",
+          "Chart Type": "Table",
+          "Description": "Shows the availability percentage for specific diagnostic items across ownership types."
+        }
+      ]
+    },
+    "6. Commodities – Medical Supplies": {
+      "Page Purpose": "To monitor the availability and distribution of non-drug, non-diagnostic medical consumables and equipment.",
+      "Visualizations": [
+        {
+          "Title": "Medical Supplies Trend (%)",
+          "Chart Type": "Line chart",
+          "Description": "Shows the monthly trend of the overall availability rate for all key medical supplies."
+        },
+        {
+          "Title": "Medical Supplies by Subcounty (%)",
+          "Chart Type": "Thematic map",
+          "Description": "Displays the overall medical supply availability rate for each subcounty."
+        },
+        {
+          "Title": "By Authority (%)",
+          "Chart Type": "Multi-line chart",
+          "Description": "Compares the trend of medical supply availability across different ownership types."
+        },
+        {
+          "Title": "By Level of Care (%)",
+          "Chart Type": "Multi-line chart",
+          "Description": "Compares the trend of medical supply availability across different facility levels."
+        },
+        {
+          "Title": "Medical Supplies",
+          "Chart Type": "Table",
+          "Description": "Shows the availability percentage for specific medical supply items across ownership categories."
+        }
+      ]
+    },
+    "7. Human Resource": {
+      "Page Purpose": "To track staff presence and staffing levels against established norms.",
+      "Visualizations": [
+        {
+          "Title": "HR Presence Ratio Trend (%)",
+          "Chart Type": "Line chart",
+          "Description": "Shows the monthly trend of the overall Human Resource Presence Ratio."
+        },
+        {
+          "Title": "Human Resource Presence by Subcounty (%)",
+          "Chart Type": "Thematic map",
+          "Description": "Displays the average staff Presence Ratio for each subcounty."
+        },
+        {
+          "Title": "By Level of Care (%)",
+          "Chart Type": "Multi-line chart",
+          "Description": "Compares the monthly trend of the staff Presence Ratio across different facility levels."
+        },
+        {
+          "Title": "HR Presence by Ownership (%)",
+          "Chart Type": "Multi-line chart",
+          "Description": "Compares the monthly trend of the staff Presence Ratio across different ownership types."
+        },
+        {
+          "Title": "HR Components",
+          "Chart Type": "Table",
+          "Description": "Shows key HR metrics (Staff to Norm Ratio and Presence Ratio) broken down by ownership category."
+        }
+      ]
+    },
+    "8. Leadership & Governance": {
+      "Page Purpose": "To assess the capacity and activity of facility management and governance structures.",
+      "Visualizations": [
+        {
+          "Title": "Leadership Capacity Trend (%)",
+          "Chart Type": "Line chart",
+          "Description": "Shows the monthly trend of leadership performance across PHC facilities."
+        },
+        {
+          "Title": "Leadership Capacity Distribution by Subcounty (%)",
+          "Chart Type": "Thematic map",
+          "Description": "Shows leadership capacity across subcounties."
+        },
+        {
+          "Title": "By Level of Care (%)",
+          "Chart Type": "Multi-line chart",
+          "Description": "Compares the trend of the Leadership Capacity score across different facility levels."
+        },
+        {
+          "Title": "Leadership Capacity by Ownership (%)",
+          "Chart Type": "Multi-line chart",
+          "Description": "Compares the trend of the Leadership Capacity score across different ownership types."
+        },
+        {
+          "Title": "Leadership Components",
+          "Chart Type": "Table",
+          "Description": "Shows the availability or status of specific governance indicators by ownership."
+        }
+      ]
+    },
+    "9. Information Systems": {
+      "Page Purpose": "Provides an overview of the digital infrastructure and electronic data management capacity across PHC facilities.",
+      "Visualizations": [
+        {
+          "Title": "Data Systems Capacity Trend (%)",
+          "Chart Type": "Line chart",
+          "Description": "Shows the monthly trend in data system capacity across PHC facilities."
+        },
+        {
+          "Title": "Data System Capacity Distribution by Subcounty (%)",
+          "Chart Type": "Thematic map",
+          "Description": "Displays the Data Systems Capacity score for each subcounty."
+        },
+        {
+          "Title": "By Level of Care (%)",
+          "Chart Type": "Multi-line chart",
+          "Description": "Compares the trend of Data Systems Capacity across different facility levels."
+        },
+        {
+          "Title": "By Ownership (%)",
+          "Chart Type": "Multi-line chart",
+          "Description": "Compares the trend of Data Systems Capacity across different ownership types."
+        },
+        {
+          "Title": "EMR Use",
+          "Chart Type": "Table",
+          "Description": "Assesses the functionalities of Electronic Medical Record (EMR) systems by ownership."
+        },
+        {
+          "Title": "Data Usage",
+          "Chart Type": "Table",
+          "Description": "Evaluates the implementation of data-driven practices by ownership."
+        }
+      ]
+    },
+    "10. Infrastructure & Equipment": {
+      "Page Purpose": "To assess the physical and technological readiness of facilities for service delivery.",
+      "Visualizations": [
+        {
+          "Title": "Infrastructure Capacity Trend (%)",
+          "Chart Type": "Line chart",
+          "Description": "Shows the monthly trend of the overall combined score for infrastructure and equipment availability and functionality."
+        },
+        {
+          "Title": "Health Infrastructure and Equipment by Subcounty (%)",
+          "Chart Type": "Thematic map",
+          "Description": "Displays the combined Infrastructure & Equipment score for each subcounty."
+        },
+        {
+          "Title": "By Level of Care (%)",
+          "Chart Type": "Multi-line chart",
+          "Description": "Compares the trend of the combined score across different facility levels."
+        },
+        {
+          "Title": "By Ownership (%)",
+          "Chart Type": "Multi-line chart",
+          "Description": "Compares the trend of the combined score across different ownership types."
+        },
+        {
+          "Title": "Infrastructure",
+          "Chart Type": "Table",
+          "Description": "Shows the availability percentage of key infrastructure elements by ownership."
+        },
+        {
+          "Title": "Equipment",
+          "Chart Type": "Table",
+          "Description": "Shows the availability percentage of essential medical equipment by ownership."
+        }
+      ]
+    }
+  }
+}

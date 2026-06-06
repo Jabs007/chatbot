@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PHC Chatbot Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+      }
+      /* Simple scrollbar styling for a better look */
+      #chat-window::-webkit-scrollbar {
+        width: 6px;
+      }
+      #chat-window::-webkit-scrollbar-track {
+        background: #f1f5f9;
+      }
+      #chat-window::-webkit-scrollbar-thumb {
+        background: #94a3b8;
+        border-radius: 3px;
+      }
+      #chat-window::-webkit-scrollbar-thumb:hover {
+        background: #64748b;
+      }
+    </style>
+  </head>
+  <body class="bg-slate-100 flex items-center justify-center min-h-screen">
+    <div
+      class="w-full max-w-2xl h-[90vh] flex flex-col bg-white rounded-2xl shadow-2xl m-4"
+    >
+      <!-- Header -->
+      <header
+        class="p-4 border-b border-slate-200 flex items-center justify-between flex-shrink-0"
+      >
+        <div>
+          <h1 class="text-xl font-bold text-slate-800">PHC Data Assistant</h1>
+          <p class="text-sm text-slate-500">Your AI-powered UHC data partner</p>
+        </div>
+        <div class="w-1/2">
+          <label
+            for="whatsapp-number"
+            class="block text-sm font-medium text-slate-600 mb-1"
+            >WhatsApp Number</label
+          >
+          <input
+            type="tel"
+            id="whatsapp-number"
+            name="whatsapp-number"
+            class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+            placeholder="+14155238886"
+            value="+14155238886"
+          />
+        </div>
+      </header>
+
+      <!-- Chat Window -->
+      <main id="chat-window" class="flex-1 p-6 overflow-y-auto space-y-6">
+        <!-- Bot Welcome Message -->
+        <div class="flex items-start gap-3">
+          <div
+            class="bg-indigo-500 text-white p-2 rounded-full flex-shrink-0 h-10 w-10 flex items-center justify-center"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-6 w-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+              />
+            </svg>
+          </div>
+          <div class="bg-slate-200 rounded-lg p-3 max-w-lg">
+            <p class="text-sm text-slate-800">
+              Hello! I'm your PHC Data Assistant. How can I help you with UHC
+              data today? You can ask about performance scores, facility data,
+              or set alerts.
+            </p>
+          </div>
+        </div>
+        <!-- Dynamic messages will be added here -->
+      </main>
+
+      <!-- Message Input Form -->
+      <footer class="p-4 border-t border-slate-200 bg-slate-50">
+        <form id="chat-form" class="flex items-center gap-4">
+          <input
+            type="text"
+            id="message-input"
+            class="flex-1 w-full px-4 py-3 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+            placeholder="Ask about 'PHC performance score'..."
+            autocomplete="off"
+          />
+          <button
+            type="submit"
+            class="bg-indigo-600 text-white font-semibold px-6 py-3 rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-150 ease-in-out disabled:bg-indigo-300 disabled:cursor-not-allowed"
+          >
+            Send
+          </button>
+        </form>
+        <div
+          id="error-message"
+          class="text-red-600 text-sm mt-2 text-center"
+        ></div>
+      </footer>
+    </div>
+
+    <script>
+      const chatForm = document.getElementById("chat-form");
+      const messageInput = document.getElementById("message-input");
+      const chatWindow = document.getElementById("chat-window");
+      const whatsappNumberInput = document.getElementById("whatsapp-number");
+      const errorMessageDiv = document.getElementById("error-message");
+      const sendButton = chatForm.querySelector('button[type="submit"]');
+
+      // --- Function to add a message to the chat window ---
+      function addMessage(text, sender) {
+        // Safety check: ensure text is a string
+        if (text === undefined || text === null) {
+          text = "No response received.";
+        }
+        if (typeof text !== "string") {
+          text = String(text);
+        }
+
+        const messageElement = document.createElement("div");
+        messageElement.classList.add("flex", "items-start", "gap-3");
+
+        let messageContent;
+        if (sender === "user") {
+          messageElement.classList.add("justify-end");
+          messageContent = `
+                    <div class="bg-indigo-600 text-white rounded-lg p-3 max-w-lg">
+                        <p class="text-sm">${text}</p>
+                    </div>
+                `;
+        } else {
+          // bot or loading
+          const botIcon = `
+                    <div class="bg-indigo-500 text-white p-2 rounded-full flex-shrink-0 h-10 w-10 flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                        </svg>
+                    </div>`;
+
+          if (sender === "loading") {
+            messageElement.id = "loading-indicator";
+            messageContent = `
+                        ${botIcon}
+                        <div class="bg-slate-200 rounded-lg p-3 max-w-lg">
+                            <p class="text-sm text-slate-500 animate-pulse">Typing...</p>
+                        </div>
+                    `;
+          } else {
+            // bot
+            const safeText = text || "No response received.";
+            messageContent = `
+                        ${botIcon}
+                        <div class="bg-slate-200 rounded-lg p-3 max-w-lg">
+                            <p class="text-sm text-slate-800">${safeText.replace(
+                              /\n/g,
+                              "<br>"
+                            )}</p>
+                        </div>
+                    `;
+          }
+        }
+
+        messageElement.innerHTML = messageContent;
+        chatWindow.appendChild(messageElement);
+        chatWindow.scrollTop = chatWindow.scrollHeight; // Auto-scroll
+        return messageElement;
+      }
+
+      // --- Handle form submission ---
+      chatForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const messageText = messageInput.value.trim();
+        const whatsappNumber = whatsappNumberInput.value.trim();
+
+        if (!messageText || !whatsappNumber) {
+          errorMessageDiv.textContent =
+            "Please enter a WhatsApp number and a message.";
+          return;
+        }
+
+        errorMessageDiv.textContent = ""; // Clear previous errors
+        addMessage(messageText, "user");
+        messageInput.value = "";
+        sendButton.disabled = true;
+
+        const loadingIndicator = addMessage("...", "loading");
+
+        try {
+          const response = await fetch("/chat", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              whatsapp_number: whatsappNumber,
+              message: messageText,
+            }),
+          });
+
+          // Remove loading indicator
+          loadingIndicator.remove();
+
+          if (!response.ok) {
+            const errorData = await response.json();
+            throw new Error(
+              errorData.error || `HTTP error! Status: ${response.status}`
+            );
+          }
+
+const data = await response.json();
+           const botMessage = data.response || data.error || "No response received.";
+           addMessage(botMessage, "bot");
+        } catch (error) {
+          console.error("Fetch error:", error);
+          // Ensure loading indicator is removed on error too
+          const loading = document.getElementById("loading-indicator");
+          if (loading) loading.remove();
+
+          addMessage(
+            `Sorry, I encountered an error: ${error.message}. Please try again.`,
+            "bot"
+          );
+        } finally {
+          sendButton.disabled = false;
+          messageInput.focus();
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,88 @@
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{"whatsapp_number": "+14155238886", "message": "Are there counties with declining HRH trends?"}' \
+  http://127.0.0.1:5001/chat
+
+
+  curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{"whatsapp_number": "+14155238886", "message": "Alert me when ANC visits drop below 60%"}' \
+  http://127.0.0.1:5001/chat
+{"response":"I currently do not have the capability to set alerts. However, I can help you analyze the data on ANC visits or provide insights on trends. If you have any specific questions or need assistance with data analysis, please let me know!"}
+
+
+
+
+curl -X GET "https://dashboard.statsspeak.co.ke/api/v1/dashboard/" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6dHJ1ZSwiaWF0IjoxNzU5MjI3NzU0LCJqdGkiOiJjYmI1Y2M5NS0yMjdhLTRlNGQtYjBiYy04MDkzNTA5Njc4YTQiLCJ0eXBlIjoiYWNjZXNzIiwic3ViIjoyLCJuYmYiOjE3NTkyMjc3NTQsImNzcmYiOiJmOWY2ZmZhYS0wZTYxLTRhOGMtOWY1Yy1iNjJlNGNlZDVlMjEiLCJleHAiOjE3NTkyMjg2NTR9.knATNcd0DvNwNpJ9FHL-bYkPIsI5Px_FyNb_Mk3LSdc"
+
+
+curl -X GET "https://dashboard.statsspeak.co.ke/api/v1/dashboard/21" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6dHJ1ZSwiaWF0IjoxNzU5MjI3NzU0LCJqdGkiOiJjYmI1Y2M5NS0yMjdhLTRlNGQtYjBiYy04MDkzNTA5Njc4YTQiLCJ0eXBlIjoiYWNjZXNzIiwic3ViIjoyLCJuYmYiOjE3NTkyMjc3NTQsImNzcmYiOiJmOWY2ZmZhYS0wZTYxLTRhOGMtOWY1Yy1iNjJlNGNlZDVlMjEiLCJleHAiOjE3NTkyMjg2NTR9.knATNcd0DvNwNpJ9FHL-bYkPIsI5Px_FyNb_Mk3LSdc"
+
+
+curl -X GET "https://dashboard.statsspeak.co.ke/api/v1/dashboard/21" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6dHJ1ZSwiaWF0IjoxNzU5MjI3NzU0LCJqdGkiOiJjYmI1Y2M5NS0yMjdhLTRlNGQtYjBiYy04MDkzNTA5Njc4YTQiLCJ0eXBlIjoiYWNjZXNzIiwic3ViIjoyLCJuYmYiOjE3NTkyMjc3NTQsImNzcmYiOiJmOWY2ZmZhYS0wZTYxLTRhOGMtOWY1Yy1iNjJlNGNlZDVlMjEiLCJleHAiOjE3NTkyMjg2NTR9.knATNcd0DvNwNpJ9FHL-bYkPIsI5Px_FyNb_Mk3LSdc" \
+  | jq -r '.result.position_json'
+
+
+curl -s -X GET "https://dashboard.statsspeak.co.ke/api/v1/dashboard/21" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6dHJ1ZSwiaWF0IjoxNzU5MjI3NzU0LCJqdGkiOiJjYmI1Y2M5NS0yMjdhLTRlNGQtYjBiYy04MDkzNTA5Njc4YTQiLCJ0eXBlIjoiYWNjZXNzIiwic3ViIjoyLCJuYmYiOjE3NTkyMjc3NTQsImNzcmYiOiJmOWY2ZmZhYS0wZTYxLTRhOGMtOWY1Yy1iNjJlNGNlZDVlMjEiLCJleHAiOjE3NTkyMjg2NTR9.knATNcd0DvNwNpJ9FHL-bYkPIsI5Px_FyNb_Mk3LSdc" \
+  | jq -r '.result.position_json | to_entries[] | select(.value.type=="CHART") | "\(.value.meta.chartId) - \(.value.meta.sliceName)"'
+
+
+  curl -X POST "https://dashboard.statsspeak.co.ke/api/v1/chart/526/data" \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6dHJ1ZSwiaWF0IjoxNzU5MjI3NzU0LCJqdGkiOiJjYmI1Y2M5NS0yMjdhLTRlNGQtYjBiYy04MDkzNTA5Njc4YTQiLCJ0eXBlIjoiYWNjZXNzIiwic3ViIjoyLCJuYmYiOjE3NTkyMjc3NTQsImNzcmYiOiJmOWY2ZmZhYS0wZTYxLTRhOGMtOWY1Yy1iNjJlNGNlZDVlMjEiLCJleHAiOjE3NTkyMjg2NTR9.knATNcd0DvNwNpJ9FHL-bYkPIsI5Px_FyNb_Mk3LSdc" \
+  -d '{}'
+
+
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6dHJ1ZSwiaWF0IjoxNzU5MjI3NzU0LCJqdGkiOiJjYmI1Y2M5NS0yMjdhLTRlNGQtYjBiYy04MDkzNTA5Njc4YTQiLCJ0eXBlIjoiYWNjZXNzIiwic3ViIjoyLCJuYmYiOjE3NTkyMjc3NTQsImNzcmYiOiJmOWY2ZmZhYS0wZTYxLTRhOGMtOWY1Yy1iNjJlNGNlZDVlMjEiLCJleHAiOjE3NTkyMjg2NTR9.knATNcd0DvNwNpJ9FHL-bYkPIsI5Px_FyNb_Mk3LSdc
+
+  curl -X POST "https://dashboard.statsspeak.co.ke/api/v1/chart/data" \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6dHJ1ZSwiaWF0IjoxNzU5MjI3NzU0LCJqdGkiOiJjYmI1Y2M5NS0yMjdhLTRlNGQtYjBiYy04MDkzNTA5Njc4YTQiLCJ0eXBlIjoiYWNjZXNzIiwic3ViIjoyLCJuYmYiOjE3NTkyMjc3NTQsImNzcmYiOiJmOWY2ZmZhYS0wZTYxLTRhOGMtOWY1Yy1iNjJlNGNlZDVlMjEiLCJleHAiOjE3NTkyMjg2NTR9.knATNcd0DvNwNpJ9FHL-bYkPIsI5Px_FyNb_Mk3LSdc" \
+  -d '{
+    "query_context": {
+      "datasource": {
+        "id": 526,           
+        "type": "slice"      
+      }
+    }
+  }'
+
+
+  curl -s -X GET "https://dashboard.statsspeak.co.ke/api/v1/chart/526" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6dHJ1ZSwiaWF0IjoxNzU5MjI3NzU0LCJqdGkiOiJjYmI1Y2M5NS0yMjdhLTRlNGQtYjBiYy04MDkzNTA5Njc4YTQiLCJ0eXBlIjoiYWNjZXNzIiwic3ViIjoyLCJuYmYiOjE3NTkyMjc3NTQsImNzcmYiOiJmOWY2ZmZhYS0wZTYxLTRhOGMtOWY1Yy1iNjJlNGNlZDVlMjEiLCJleHAiOjE3NTkyMjg2NTR9.knATNcd0DvNwNpJ9FHL-bYkPIsI5Px_FyNb_Mk3LSdc" \
+  | jq '.result.form_data'
+
+
+  curl -X POST "https://dashboard.statsspeak.co.ke/api/v1/chart/data" \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6dHJ1ZSwiaWF0IjoxNzU5MjI3NzU0LCJqdGkiOiJjYmI1Y2M5NS0yMjdhLTRlNGQtYjBiYy04MDkzNTA5Njc4YTQiLCJ0eXBlIjoiYWNjZXNzIiwic3ViIjoyLCJuYmYiOjE3NTkyMjc3NTQsImNzcmYiOiJmOWY2ZmZhYS0wZTYxLTRhOGMtOWY1Yy1iNjJlNGNlZDVlMjEiLCJleHAiOjE3NTkyMjg2NTR9.knATNcd0DvNwNpJ9FHL-bYkPIsI5Px_FyNb_Mk3LSdc" \
+  -d '{
+    "datasource": {
+      "id": 42,
+      "type": "table"
+    },
+    "queries": [
+      {
+        "granularity": "ds",
+        "filters": [],
+        "metrics": ["count"],
+        "columns": ["some_column"],
+        "orderby": [],
+        "row_limit": 1000,
+        "timeseries_limit_metric": null,
+        "order_desc": true
+      }
+    ]
+  }'

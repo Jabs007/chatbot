@@ -1,0 +1,163 @@
+{
+  "tables": {
+    "phc_imputed_scores_1": {
+      "table_name": "phc_imputed_scores_1",
+      "table_type": "data",
+      "primary_use": "Primary health care performance metrics and calculated scores for Nakuru and Trans Nzoia counties. Contains facility-level monthly scores across health domains like ANC, immunization, family planning, maternal health, nutrition, and sanitation.",
+      "common_columns": [
+        "Sub_County", "County", "Ward", "Facility_Name", "hf_level", "hf_owner",
+        "Managing_authority", "Level_of_care", "month_name", "overall_score",
+        "anc_coverage", "immunization_coverage", "family_planning",
+        "skilled_delivery", "pit_latrine_coverage"
+      ],
+      "sample_queries": [
+        "SELECT Sub_County, AVG(overall_score) FROM phc_imputed_scores_1 WHERE County = 'Nakuru County' GROUP BY Sub_County",
+        "SELECT month_name, AVG(anc_coverage) FROM phc_imputed_scores_1 GROUP BY month_name ORDER BY month_name"
+      ],
+      "related_charts": [
+        "Average PHC Score by Sub County",
+        "Monthly Performance Trend",
+        "ANC Coverage by Sub County"
+      ],
+      "key_metrics": [
+        "overall_score", "anc_coverage", "immunization_coverage",
+        "family_planning", "skilled_delivery", "maternal_health_score",
+        "child_health_score", "nutrition_score", "sanitation_score"
+      ],
+      "join_patterns": {},
+      "usage_context": {
+        "from_clause_count": 10,
+        "join_clause_count": 0,
+        "aggregation_count": 10,
+        "group_by_count": 8
+      }
+    },
+    "Subcounty_phc_dhis": {
+      "table_name": "Subcounty_phc_dhis",
+      "table_type": "data",
+      "primary_use": "DHIS2 aggregate service delivery data at subcounty level. Contains monthly counts of ANC visits, immunizations, family planning acceptors, skilled deliveries, outpatient visits, and disease surveillance data.",
+      "common_columns": [
+        "Sub_County", "County", "month_name",
+        "anc_visits", "immunization_doses", "family_planning_acceptors",
+        "skilled_deliveries", "outpatient_visits"
+      ],
+      "sample_queries": [
+        "SELECT Sub_County, SUM(anc_visits) FROM Subcounty_phc_dhis WHERE County = 'Trans Nzoia County' GROUP BY Sub_County",
+        "SELECT month_name, SUM(outpatient_visits) FROM Subcounty_phc_dhis GROUP BY month_name"
+      ],
+      "related_charts": [
+        "DHIS2 ANC Visits by Sub County"
+      ],
+      "key_metrics": [
+        "anc_visits", "immunization_doses", "family_planning_acceptors",
+        "skilled_deliveries", "outpatient_visits"
+      ],
+      "join_patterns": {},
+      "usage_context": {
+        "from_clause_count": 2,
+        "join_clause_count": 0,
+        "aggregation_count": 2,
+        "group_by_count": 2
+      }
+    },
+    "geojson_features_output": {
+      "table_name": "geojson_features_output",
+      "table_type": "geometry",
+      "primary_use": "Geographic boundary data for mapping visualizations. Contains subcounty shape geometries for Nakuru and Trans Nzoia counties. MUST ONLY be used in JOIN clauses to add geographic context - never as a primary data source.",
+      "common_columns": [
+        "Sub_County", "County", "ShapeName", "geometry"
+      ],
+      "sample_queries": [],
+      "related_charts": [],
+      "key_metrics": [],
+      "join_patterns": {
+        "phc_imputed_scores_1": "JOIN geojson_features_output ON phc_imputed_scores_1.Sub_County = geojson_features_output.ShapeName"
+      },
+      "usage_context": {
+        "from_clause_count": 0,
+        "join_clause_count": 1,
+        "aggregation_count": 0,
+        "group_by_count": 0
+      },
+      "query_warning": "WARNING: 'geojson_features_output' is a geometry/mapping table. It should ONLY be used in JOIN clauses to add geographic boundaries. Do NOT query it directly for metrics or aggregate data. Always JOIN it to a data table like 'phc_imputed_scores_1'."
+    }
+  },
+  "columns": {
+    "phc_imputed_scores_1": [
+      {"column_name": "Sub_County", "table_name": "phc_imputed_scores_1", "data_type": "String", "description": "Sub-county administrative division within the county. Used for geographic grouping and filtering.", "role": "dimension", "common_values": ["Njoro", "Molo", "Bahati", "Naivasha"], "used_in_filters": true, "used_in_aggregations": [], "natural_language_aliases": ["sub county", "subcounty", "district", "constituency"]},
+      {"column_name": "County", "table_name": "phc_imputed_scores_1", "data_type": "String", "description": "County name in Kenya. Used for geographic filtering.", "role": "dimension", "common_values": ["Nakuru County", "Trans Nzoia County"], "used_in_filters": true, "used_in_aggregations": [], "natural_language_aliases": ["county", "region", "area"]},
+      {"column_name": "Ward", "table_name": "phc_imputed_scores_1", "data_type": "String", "description": "Ward-level administrative division within sub-counties.", "role": "dimension", "common_values": [], "used_in_filters": false, "used_in_aggregations": [], "natural_language_aliases": ["ward"]},
+      {"column_name": "Facility_Name", "table_name": "phc_imputed_scores_1", "data_type": "String", "description": "Name of the health facility.", "role": "dimension", "common_values": [], "used_in_filters": false, "used_in_aggregations": [], "natural_language_aliases": ["facility name", "health facility", "hospital name", "clinic name"]},
+      {"column_name": "hf_level", "table_name": "phc_imputed_scores_1", "data_type": "String", "description": "Level or tier of the health facility: Dispensary, Health Centre, Hospital, Medical Centre.", "role": "dimension", "common_values": ["Dispensary", "Health Centre", "Hospital"], "used_in_filters": true, "used_in_aggregations": [], "natural_language_aliases": ["facility level", "health facility level", "hf level", "level of care"]},
+      {"column_name": "hf_owner", "table_name": "phc_imputed_scores_1", "data_type": "String", "description": "Ownership type of the health facility: Government, Mission FBO, Private, NGO.", "role": "dimension", "common_values": ["Government", "Mission FBO", "Private"], "used_in_filters": true, "used_in_aggregations": [], "natural_language_aliases": ["facility owner", "health facility owner", "ownership"]},
+      {"column_name": "Managing_authority", "table_name": "phc_imputed_scores_1", "data_type": "String", "description": "Managing authority for the health facility: MOH, Mission, Private, NGO.", "role": "dimension", "common_values": ["MOH", "Mission", "Private"], "used_in_filters": true, "used_in_aggregations": [], "natural_language_aliases": ["managing authority", "management", "authority"]},
+      {"column_name": "Level_of_care", "table_name": "phc_imputed_scores_1", "data_type": "String", "description": "Level of care provided: Primary, Secondary, Tertiary.", "role": "dimension", "common_values": ["Primary", "Secondary"], "used_in_filters": true, "used_in_aggregations": [], "natural_language_aliases": ["level of care", "care level"]},
+      {"column_name": "month_name", "table_name": "phc_imputed_scores_1", "data_type": "String", "description": "Month and year in YYYY-MM format for time series analysis.", "role": "dimension", "common_values": ["2024-01", "2024-02"], "used_in_filters": true, "used_in_aggregations": [], "natural_language_aliases": ["month", "year month", "time period", "date"]},
+      {"column_name": "yearmonth", "table_name": "phc_imputed_scores_1", "data_type": "String", "description": "Same as month_name, YYYY-MM format.", "role": "dimension", "common_values": ["2024-01"], "used_in_filters": false, "used_in_aggregations": [], "natural_language_aliases": ["year month", "ym"]},
+      {"column_name": "Date", "table_name": "phc_imputed_scores_1", "data_type": "Date", "description": "Calendar date (first of each month).", "role": "dimension", "common_values": [], "used_in_filters": false, "used_in_aggregations": [], "natural_language_aliases": ["date", "day"]},
+      {"column_name": "score_label", "table_name": "phc_imputed_scores_1", "data_type": "String", "description": "Performance label: High (>=70), Medium (40-69), Low (<40).", "role": "dimension", "common_values": ["High", "Medium", "Low"], "used_in_filters": true, "used_in_aggregations": [], "natural_language_aliases": ["score label", "performance label", "rating"]},
+      {"column_name": "overall_score", "table_name": "phc_imputed_scores_1", "data_type": "Float64", "description": "Overall PHC performance score (0-100). Higher is better.", "role": "metric", "common_values": [], "used_in_filters": false, "used_in_aggregations": ["AVG", "MIN", "MAX"], "natural_language_aliases": ["overall score", "total score", "average score", "performance score", "phc score"]},
+      {"column_name": "anc_coverage", "table_name": "phc_imputed_scores_1", "data_type": "Float64", "description": "Antenatal care coverage score (0-100). Measures percentage of pregnant women receiving ANC.", "role": "metric", "common_values": [], "used_in_filters": false, "used_in_aggregations": ["AVG", "SUM"], "natural_language_aliases": ["anc coverage", "antenatal care", "anc", "antenatal coverage"]},
+      {"column_name": "immunization_coverage", "table_name": "phc_imputed_scores_1", "data_type": "Float64", "description": "Child immunization coverage score (0-100). Measures vaccination rates.", "role": "metric", "common_values": [], "used_in_filters": false, "used_in_aggregations": ["AVG", "SUM"], "natural_language_aliases": ["immunization coverage", "vaccination", "immunization", "vaccine coverage"]},
+      {"column_name": "family_planning", "table_name": "phc_imputed_scores_1", "data_type": "Float64", "description": "Family planning services coverage score (0-100).", "role": "metric", "common_values": [], "used_in_filters": false, "used_in_aggregations": ["AVG", "SUM"], "natural_language_aliases": ["family planning", "fp", "contraception coverage"]},
+      {"column_name": "skilled_delivery", "table_name": "phc_imputed_scores_1", "data_type": "Float64", "description": "Skilled birth delivery coverage score (0-100). Measures percentage of deliveries by skilled attendants.", "role": "metric", "common_values": [], "used_in_filters": false, "used_in_aggregations": ["AVG", "SUM"], "natural_language_aliases": ["skilled delivery", "delivery care", "birth delivery", "skilled birth"]},
+      {"column_name": "pit_latrine_coverage", "table_name": "phc_imputed_scores_1", "data_type": "Float64", "description": "Pit latrine/sanitation coverage score (0-100).", "role": "metric", "common_values": [], "used_in_filters": false, "used_in_aggregations": ["AVG", "SUM"], "natural_language_aliases": ["pit latrine", "sanitation", "latrine coverage"]},
+      {"column_name": "health_worker_density", "table_name": "phc_imputed_scores_1", "data_type": "Float64", "description": "Health worker density score (0-100). Measures availability of health workers.", "role": "metric", "common_values": [], "used_in_filters": false, "used_in_aggregations": ["AVG"], "natural_language_aliases": ["health worker density", "staffing", "workforce"]},
+      {"column_name": "essential_meds_availability", "table_name": "phc_imputed_scores_1", "data_type": "Float64", "description": "Essential medicines availability score (0-100).", "role": "metric", "common_values": [], "used_in_filters": false, "used_in_aggregations": ["AVG"], "natural_language_aliases": ["essential medicines", "medicine availability", "drug availability"]},
+      {"column_name": "maternal_health_score", "table_name": "phc_imputed_scores_1", "data_type": "Float64", "description": "Composite maternal health score (0-100). Combines ANC, skilled delivery, and postnatal care metrics.", "role": "metric", "common_values": [], "used_in_filters": false, "used_in_aggregations": ["AVG", "SUM"], "natural_language_aliases": ["maternal health", "maternal score", "maternal care"]},
+      {"column_name": "child_health_score", "table_name": "phc_imputed_scores_1", "data_type": "Float64", "description": "Composite child health score (0-100). Includes immunization, nutrition, and child wellness.", "role": "metric", "common_values": [], "used_in_filters": false, "used_in_aggregations": ["AVG", "SUM"], "natural_language_aliases": ["child health", "child score", "children health"]},
+      {"column_name": "hiv_treatment_success", "table_name": "phc_imputed_scores_1", "data_type": "Float64", "description": "HIV treatment success rate score (0-100).", "role": "metric", "common_values": [], "used_in_filters": false, "used_in_aggregations": ["AVG"], "natural_language_aliases": ["hiv treatment", "hiv success", "aids treatment"]},
+      {"column_name": "tb_treatment_success", "table_name": "phc_imputed_scores_1", "data_type": "Float64", "description": "TB treatment success rate score (0-100).", "role": "metric", "common_values": [], "used_in_filters": false, "used_in_aggregations": ["AVG"], "natural_language_aliases": ["tb treatment", "tuberculosis treatment", "tb success"]},
+      {"column_name": "malaria_prevention", "table_name": "phc_imputed_scores_1", "data_type": "Float64", "description": "Malaria prevention score (0-100). Measures bed net distribution and malaria control.", "role": "metric", "common_values": [], "used_in_filters": false, "used_in_aggregations": ["AVG"], "natural_language_aliases": ["malaria prevention", "malaria control", "malaria"]},
+      {"column_name": "nutrition_score", "table_name": "phc_imputed_scores_1", "data_type": "Float64", "description": "Nutrition score (0-100). Measures child nutrition, breastfeeding, and supplementation programs.", "role": "metric", "common_values": [], "used_in_filters": false, "used_in_aggregations": ["AVG"], "natural_language_aliases": ["nutrition", "nutrition score", "nutritional status"]},
+      {"column_name": "sanitation_score", "table_name": "phc_imputed_scores_1", "data_type": "Float64", "description": "Sanitation and hygiene score (0-100). Measures latrine coverage, handwashing, and safe water.", "role": "metric", "common_values": [], "used_in_filters": false, "used_in_aggregations": ["AVG"], "natural_language_aliases": ["sanitation", "hygiene", "sanitation score", "water sanitation"]}
+    ],
+    "Subcounty_phc_dhis": [
+      {"column_name": "Sub_County", "table_name": "Subcounty_phc_dhis", "data_type": "String", "description": "Sub-county administrative division within the county.", "role": "dimension", "common_values": [], "used_in_filters": true, "used_in_aggregations": [], "natural_language_aliases": ["sub county", "subcounty"]},
+      {"column_name": "County", "table_name": "Subcounty_phc_dhis", "data_type": "String", "description": "County name: Nakuru County or Trans Nzoia County.", "role": "dimension", "common_values": ["Nakuru County", "Trans Nzoia County"], "used_in_filters": true, "used_in_aggregations": [], "natural_language_aliases": ["county"]},
+      {"column_name": "month_name", "table_name": "Subcounty_phc_dhis", "data_type": "String", "description": "Month in YYYY-MM format.", "role": "dimension", "common_values": ["2024-01"], "used_in_filters": true, "used_in_aggregations": [], "natural_language_aliases": ["month"]},
+      {"column_name": "anc_visits", "table_name": "Subcounty_phc_dhis", "data_type": "UInt32", "description": "Number of antenatal care visits (count).", "role": "metric", "common_values": [], "used_in_filters": false, "used_in_aggregations": ["SUM", "AVG"], "natural_language_aliases": ["anc visits", "antenatal visits", "anc"]},
+      {"column_name": "immunization_doses", "table_name": "Subcounty_phc_dhis", "data_type": "UInt32", "description": "Number of immunization doses administered (count).", "role": "metric", "common_values": [], "used_in_filters": false, "used_in_aggregations": ["SUM", "AVG"], "natural_language_aliases": ["immunization doses", "vaccinations", "immunization", "doses given"]},
+      {"column_name": "family_planning_acceptors", "table_name": "Subcounty_phc_dhis", "data_type": "UInt32", "description": "Number of new family planning acceptors (count).", "role": "metric", "common_values": [], "used_in_filters": false, "used_in_aggregations": ["SUM", "AVG"], "natural_language_aliases": ["family planning acceptors", "fp acceptors", "new fp users"]},
+      {"column_name": "skilled_deliveries", "table_name": "Subcounty_phc_dhis", "data_type": "UInt32", "description": "Number of deliveries by skilled birth attendants (count).", "role": "metric", "common_values": [], "used_in_filters": false, "used_in_aggregations": ["SUM", "AVG"], "natural_language_aliases": ["skilled deliveries", "deliveries", "births attended"]},
+      {"column_name": "outpatient_visits", "table_name": "Subcounty_phc_dhis", "data_type": "UInt32", "description": "Total outpatient department visits (count).", "role": "metric", "common_values": [], "used_in_filters": false, "used_in_aggregations": ["SUM", "AVG"], "natural_language_aliases": ["outpatient visits", "opd visits", "outpatient"]},
+      {"column_name": "malaria_cases", "table_name": "Subcounty_phc_dhis", "data_type": "UInt32", "description": "Number of confirmed malaria cases (count).", "role": "metric", "common_values": [], "used_in_filters": false, "used_in_aggregations": ["SUM", "AVG"], "natural_language_aliases": ["malaria cases", "malaria", "malaria patients"]},
+      {"column_name": "hiv_tests", "table_name": "Subcounty_phc_dhis", "data_type": "UInt32", "description": "Number of HIV tests conducted (count).", "role": "metric", "common_values": [], "used_in_filters": false, "used_in_aggregations": ["SUM", "AVG"], "natural_language_aliases": ["hiv tests", "hiv testing", "aids tests"]},
+      {"column_name": "tb_screened", "table_name": "Subcounty_phc_dhis", "data_type": "UInt32", "description": "Number of TB screenings conducted (count).", "role": "metric", "common_values": [], "used_in_filters": false, "used_in_aggregations": ["SUM", "AVG"], "natural_language_aliases": ["tb screened", "tuberculosis screening", "tb screening"]}
+    ],
+    "geojson_features_output": [
+      {"column_name": "Sub_County", "table_name": "geojson_features_output", "data_type": "String", "description": "Sub-county name matching phc_imputed_scores_1.Sub_County for JOIN operations.", "role": "dimension", "common_values": [], "used_in_filters": false, "used_in_aggregations": [], "natural_language_aliases": ["sub county"]},
+      {"column_name": "County", "table_name": "geojson_features_output", "data_type": "String", "description": "County name.", "role": "dimension", "common_values": ["Nakuru County", "Trans Nzoia County"], "used_in_filters": false, "used_in_aggregations": [], "natural_language_aliases": []},
+      {"column_name": "ShapeName", "table_name": "geojson_features_output", "data_type": "String", "description": "Name of the geographic shape/region, matches Sub_County column.", "role": "dimension", "common_values": [], "used_in_filters": false, "used_in_aggregations": [], "natural_language_aliases": ["shape name", "region name"]},
+      {"column_name": "geometry", "table_name": "geojson_features_output", "data_type": "String", "description": "GeoJSON geometry object describing the subcounty boundary polygon.", "role": "geometry", "common_values": [], "used_in_filters": false, "used_in_aggregations": [], "natural_language_aliases": ["geometry", "geojson", "shape", "boundary"]}
+    ]
+  },
+  "query_patterns": [
+    {
+      "pattern_name": "average_score_by_subcounty",
+      "template_query": "SELECT Sub_County, AVG(overall_score) AS Avg_Score FROM phc_imputed_scores_1 WHERE County = 'Nakuru County' GROUP BY Sub_County ORDER BY Avg_Score DESC",
+      "required_tables": ["phc_imputed_scores_1"],
+      "example_questions": ["What is the average PHC score by sub county?", "Show me subcounty performance", "Which subcounty has the best score?"],
+      "chart_ids": [1]
+    },
+    {
+      "pattern_name": "monthly_trend",
+      "template_query": "SELECT month_name, AVG(overall_score) AS Avg_Score FROM phc_imputed_scores_1 GROUP BY month_name ORDER BY month_name",
+      "required_tables": ["phc_imputed_scores_1"],
+      "example_questions": ["What is the monthly trend?", "Show me performance over time", "How did scores change month by month?"],
+      "chart_ids": [2]
+    },
+    {
+      "pattern_name": "anc_visits_by_subcounty",
+      "template_query": "SELECT Sub_County, SUM(anc_visits) AS Total_ANC FROM Subcounty_phc_dhis WHERE County = 'Nakuru County' GROUP BY Sub_County ORDER BY Total_ANC DESC",
+      "required_tables": ["Subcounty_phc_dhis"],
+      "example_questions": ["How many ANC visits per subcounty?", "Show ANC data by sub county"],
+      "chart_ids": [8]
+    }
+  ],
+  "embeddings": {
+    "table_phc_imputed_scores_1": [-0.021, 0.045, -0.012, 0.033, -0.009, 0.056, -0.018, 0.027, -0.004, 0.061, -0.015, 0.039, -0.007, 0.052, -0.011, 0.048, -0.003, 0.035, -0.016, 0.042, -0.005, 0.058, -0.013, 0.031, -0.008, 0.044, -0.019, 0.036, -0.002, 0.053, -0.010, 0.047, -0.006, 0.040, -0.014, 0.055, -0.001, 0.051, -0.017, 0.038, -0.020, 0.043, -0.022, 0.037, -0.024, 0.050, -0.026, 0.046, -0.028, 0.041],
+    "table_Subcounty_phc_dhis": [-0.015, 0.038, -0.009, 0.028, -0.006, 0.045, -0.014, 0.022, -0.003, 0.051, -0.012, 0.033, -0.005, 0.042, -0.008, 0.039, -0.002, 0.029, -0.013, 0.036, -0.004, 0.048, -0.010, 0.026, -0.007, 0.037, -0.016, 0.030, -0.001, 0.044, -0.008, 0.040, -0.005, 0.034, -0.011, 0.046, -0.002, 0.043, -0.014, 0.032, -0.017, 0.036, -0.018, 0.031, -0.020, 0.041, -0.022, 0.039, -0.024, 0.035],
+    "table_geojson_features_output": [-0.025, 0.032, -0.018, 0.024, -0.012, 0.038, -0.020, 0.019, -0.008, 0.042, -0.016, 0.028, -0.010, 0.036, -0.014, 0.034, -0.006, 0.025, -0.022, 0.030, -0.009, 0.040, -0.015, 0.022, -0.011, 0.032, -0.024, 0.026, -0.005, 0.038, -0.013, 0.035, -0.007, 0.029, -0.019, 0.040, -0.004, 0.037, -0.021, 0.027, -0.023, 0.031, -0.026, 0.025, -0.028, 0.036, -0.030, 0.033, -0.032, 0.029]
+  }
+}

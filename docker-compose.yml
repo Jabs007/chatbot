@@ -1,0 +1,144 @@
+x-common-env: &common-env
+  env_file:
+    - .env
+  networks:
+    - phc_network
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: phc-postgres
+    hostname: postgres
+    restart: always
+    environment:
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=phc_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user -d phc_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    <<: *common-env
+
+  rabbitmq:
+    image: rabbitmq:3.11-management
+    container_name: phc-rabbitmq
+    hostname: rabbitmq
+    ports:
+      - "5673:5672"
+      - "15673:15672"
+    volumes:
+      - phc_rabbitmq_data:/var/lib/rabbitmq/
+    environment:
+      - RABBITMQ_DEFAULT_USER=user
+      - RABBITMQ_DEFAULT_PASS=password
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    <<: *common-env
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:latest
+    container_name: phc-clickhouse
+    hostname: clickhouse
+    restart: unless-stopped
+    ports:
+      - "8123:8123"
+      - "9000:9000"
+    volumes:
+      - clickhouse_data:/var/lib/clickhouse
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8123/ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    <<: *common-env
+
+  superset-db:
+    image: postgres:15-alpine
+    container_name: phc-superset-db
+    hostname: superset-db
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=superset
+      - POSTGRES_PASSWORD=superset
+      - POSTGRES_DB=superset
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U superset -d superset"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - superset_db_data:/var/lib/postgresql/data
+    <<: *common-env
+
+  superset:
+    build:
+      context: ./superset
+      dockerfile: Dockerfile
+    container_name: phc-superset
+    restart: unless-stopped
+    ports:
+      - "8088:8088"
+    environment:
+      - SUPERSET_SECRET_KEY=change-me-to-a-random-string
+      - SUPERSET_CONFIG_PATH=/app/pythonpath/superset_config.py
+    volumes:
+      - ./superset/superset_config.py:/app/pythonpath/superset_config.py
+      - superset_static_data:/app/superset_home
+    command: ["gunicorn", "-w", "2", "-b", "0.0.0.0:8088", "--timeout", "120", "superset.app:create_app()"]
+    depends_on:
+      superset-db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8088/health')"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 90s
+    <<: *common-env
+
+  web:
+    build: .
+    container_name: phc-app
+    restart: unless-stopped
+    ports:
+      - "8001:8000"
+    command: ["gunicorn", "-k", "uvicorn.workers.UvicornWorker", "-w", "2", "--max-requests", "500", "--max-requests-jitter", "100", "-b", "0.0.0.0:8000", "main:app"]
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      clickhouse:
+        condition: service_healthy
+    <<: *common-env
+
+  worker:
+    build: .
+    container_name: phc-worker
+    restart: unless-stopped
+    command: ["python3", "-m", "app.redis.message_processor"]
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      clickhouse:
+        condition: service_healthy
+    <<: *common-env
+
+networks:
+  phc_network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  phc_rabbitmq_data:
+  clickhouse_data:
+  superset_db_data:
+  superset_static_data:

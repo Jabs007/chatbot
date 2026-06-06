@@ -1,0 +1,14 @@
+[tool.deptry]
+root = ["app", "scripts", "."]
+ignore = ["DEP001", "DEP004"]
+exclude = [
+    "alembic",
+    "alembic2",
+    "migrations",
+    "__pycache__",
+    "generated_maps",
+    "generated_pdfs",
+    "static",
+    "templates",
+    "phc"
+]

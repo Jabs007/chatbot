@@ -1,0 +1,14 @@
+curl -X POST "https://graph.facebook.com/v21.0/816332821564411/register" \
+  -H "Authorization: Bearer EAApiBweN1A0BPon3roWmxTz6iXEHVgkuZCVVgDZADUiOWLmuxAB9NhTEM6aPnfMZC7l1fzNkCLeVG6xVeqbwDo6V1vCfxwCFKcUQil4NIOnXEqrCKjIpJ4wocQqVaY0dzC70DGKJeOBU1YH3o0u6nUdjYzVGQy7iGD7bbacW1ZB4OLJmsy44fZAw3iUHyJtl8AwZDZD" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "messaging_product": "whatsapp",
+  }'
+
+
+curl -X GET "https://graph.facebook.com/v21.0/816332821564411?fields=display_phone_number,verified_name,code_verification_status,name_status" \
+  -H "Authorization: Bearer EAApiBweN1A0BPon3roWmxTz6iXEHVgkuZCVVgDZADUiOWLmuxAB9NhTEM6aPnfMZC7l1fzNkCLeVG6xVeqbwDo6V1vCfxwCFKcUQil4NIOnXEqrCKjIpJ4wocQqVaY0dzC70DGKJeOBU1YH3o0u6nUdjYzVGQy7iGD7bbacW1ZB4OLJmsy44fZAw3iUHyJtl8AwZDZD"
+
+
+curl -X GET "https://graph.facebook.com/v21.0/816332821564411?fields=two_step_verification_enabled,code_verification_status,name_status,display_phone_number" \
+  -H "Authorization: Bearer EAApiBweN1A0BPon3roWmxTz6iXEHVgkuZCVVgDZADUiOWLmuxAB9NhTEM6aPnfMZC7l1fzNkCLeVG6xVeqbwDo6V1vCfxwCFKcUQil4NIOnXEqrCKjIpJ4wocQqVaY0dzC70DGKJeOBU1YH3o0u6nUdjYzVGQy7iGD7bbacW1ZB4OLJmsy44fZAw3iUHyJtl8AwZDZD"

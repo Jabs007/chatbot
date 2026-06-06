@@ -1,0 +1,1802 @@
+[
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'aiohappyeyeballs' defined as a dependency but not used in the codebase"
+        },
+        "module": "aiohappyeyeballs",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'aiormq' defined as a dependency but not used in the codebase"
+        },
+        "module": "aiormq",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'aiosignal' defined as a dependency but not used in the codebase"
+        },
+        "module": "aiosignal",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'annotated-types' defined as a dependency but not used in the codebase"
+        },
+        "module": "annotated-types",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'anyio' defined as a dependency but not used in the codebase"
+        },
+        "module": "anyio",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'async-timeout' defined as a dependency but not used in the codebase"
+        },
+        "module": "async-timeout",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'asyncio-mqtt' defined as a dependency but not used in the codebase"
+        },
+        "module": "asyncio-mqtt",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'attrs' defined as a dependency but not used in the codebase"
+        },
+        "module": "attrs",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'backports.asyncio.runner' defined as a dependency but not used in the codebase"
+        },
+        "module": "backports.asyncio.runner",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'black' defined as a dependency but not used in the codebase"
+        },
+        "module": "black",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'blinker' defined as a dependency but not used in the codebase"
+        },
+        "module": "blinker",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'certifi' defined as a dependency but not used in the codebase"
+        },
+        "module": "certifi",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'charset-normalizer' defined as a dependency but not used in the codebase"
+        },
+        "module": "charset-normalizer",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'click' defined as a dependency but not used in the codebase"
+        },
+        "module": "click",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'contourpy' defined as a dependency but not used in the codebase"
+        },
+        "module": "contourpy",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'coverage' defined as a dependency but not used in the codebase"
+        },
+        "module": "coverage",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'cycler' defined as a dependency but not used in the codebase"
+        },
+        "module": "cycler",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'dataclasses-json' defined as a dependency but not used in the codebase"
+        },
+        "module": "dataclasses-json",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'distro' defined as a dependency but not used in the codebase"
+        },
+        "module": "distro",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'dnspython' defined as a dependency but not used in the codebase"
+        },
+        "module": "dnspython",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'email-validator' defined as a dependency but not used in the codebase"
+        },
+        "module": "email-validator",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'exceptiongroup' defined as a dependency but not used in the codebase"
+        },
+        "module": "exceptiongroup",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'fastapi-cli' defined as a dependency but not used in the codebase"
+        },
+        "module": "fastapi-cli",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'fastapi-cloud-cli' defined as a dependency but not used in the codebase"
+        },
+        "module": "fastapi-cloud-cli",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'filelock' defined as a dependency but not used in the codebase"
+        },
+        "module": "filelock",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'Flask' defined as a dependency but not used in the codebase"
+        },
+        "module": "Flask",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'fonttools' defined as a dependency but not used in the codebase"
+        },
+        "module": "fonttools",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'frozenlist' defined as a dependency but not used in the codebase"
+        },
+        "module": "frozenlist",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'fsspec' defined as a dependency but not used in the codebase"
+        },
+        "module": "fsspec",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'greenlet' defined as a dependency but not used in the codebase"
+        },
+        "module": "greenlet",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'gunicorn' defined as a dependency but not used in the codebase"
+        },
+        "module": "gunicorn",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'h11' defined as a dependency but not used in the codebase"
+        },
+        "module": "h11",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'h2' defined as a dependency but not used in the codebase"
+        },
+        "module": "h2",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'hf-xet' defined as a dependency but not used in the codebase"
+        },
+        "module": "hf-xet",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'hpack' defined as a dependency but not used in the codebase"
+        },
+        "module": "hpack",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'httpcore' defined as a dependency but not used in the codebase"
+        },
+        "module": "httpcore",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'httptools' defined as a dependency but not used in the codebase"
+        },
+        "module": "httptools",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'httpx-sse' defined as a dependency but not used in the codebase"
+        },
+        "module": "httpx-sse",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'huggingface-hub' defined as a dependency but not used in the codebase"
+        },
+        "module": "huggingface-hub",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'Hypercorn' defined as a dependency but not used in the codebase"
+        },
+        "module": "Hypercorn",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'hyperframe' defined as a dependency but not used in the codebase"
+        },
+        "module": "hyperframe",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'idna' defined as a dependency but not used in the codebase"
+        },
+        "module": "idna",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'iniconfig' defined as a dependency but not used in the codebase"
+        },
+        "module": "iniconfig",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'isort' defined as a dependency but not used in the codebase"
+        },
+        "module": "isort",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'itsdangerous' defined as a dependency but not used in the codebase"
+        },
+        "module": "itsdangerous",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'Jinja2' defined as a dependency but not used in the codebase"
+        },
+        "module": "Jinja2",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'jiter' defined as a dependency but not used in the codebase"
+        },
+        "module": "jiter",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'joblib' defined as a dependency but not used in the codebase"
+        },
+        "module": "joblib",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'jsonpatch' defined as a dependency but not used in the codebase"
+        },
+        "module": "jsonpatch",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'jsonpointer' defined as a dependency but not used in the codebase"
+        },
+        "module": "jsonpointer",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'kiwisolver' defined as a dependency but not used in the codebase"
+        },
+        "module": "kiwisolver",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'langchain' defined as a dependency but not used in the codebase"
+        },
+        "module": "langchain",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'langchain-community' defined as a dependency but not used in the codebase"
+        },
+        "module": "langchain-community",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'langgraph-sdk' defined as a dependency but not used in the codebase"
+        },
+        "module": "langgraph-sdk",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'langsmith' defined as a dependency but not used in the codebase"
+        },
+        "module": "langsmith",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'lz4' defined as a dependency but not used in the codebase"
+        },
+        "module": "lz4",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'Mako' defined as a dependency but not used in the codebase"
+        },
+        "module": "Mako",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'markdown-it-py' defined as a dependency but not used in the codebase"
+        },
+        "module": "markdown-it-py",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'MarkupSafe' defined as a dependency but not used in the codebase"
+        },
+        "module": "MarkupSafe",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'marshmallow' defined as a dependency but not used in the codebase"
+        },
+        "module": "marshmallow",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'mdurl' defined as a dependency but not used in the codebase"
+        },
+        "module": "mdurl",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'mpmath' defined as a dependency but not used in the codebase"
+        },
+        "module": "mpmath",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'multidict' defined as a dependency but not used in the codebase"
+        },
+        "module": "multidict",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'mypy' defined as a dependency but not used in the codebase"
+        },
+        "module": "mypy",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'mypy_extensions' defined as a dependency but not used in the codebase"
+        },
+        "module": "mypy_extensions",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'networkx' defined as a dependency but not used in the codebase"
+        },
+        "module": "networkx",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'numpy' defined as a dependency but not used in the codebase"
+        },
+        "module": "numpy",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'nvidia-cublas-cu12' defined as a dependency but not used in the codebase"
+        },
+        "module": "nvidia-cublas-cu12",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'nvidia-cuda-cupti-cu12' defined as a dependency but not used in the codebase"
+        },
+        "module": "nvidia-cuda-cupti-cu12",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'nvidia-cuda-nvrtc-cu12' defined as a dependency but not used in the codebase"
+        },
+        "module": "nvidia-cuda-nvrtc-cu12",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'nvidia-cuda-runtime-cu12' defined as a dependency but not used in the codebase"
+        },
+        "module": "nvidia-cuda-runtime-cu12",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'nvidia-cudnn-cu12' defined as a dependency but not used in the codebase"
+        },
+        "module": "nvidia-cudnn-cu12",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'nvidia-cufft-cu12' defined as a dependency but not used in the codebase"
+        },
+        "module": "nvidia-cufft-cu12",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'nvidia-cufile-cu12' defined as a dependency but not used in the codebase"
+        },
+        "module": "nvidia-cufile-cu12",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'nvidia-curand-cu12' defined as a dependency but not used in the codebase"
+        },
+        "module": "nvidia-curand-cu12",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'nvidia-cusolver-cu12' defined as a dependency but not used in the codebase"
+        },
+        "module": "nvidia-cusolver-cu12",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'nvidia-cusparse-cu12' defined as a dependency but not used in the codebase"
+        },
+        "module": "nvidia-cusparse-cu12",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'nvidia-cusparselt-cu12' defined as a dependency but not used in the codebase"
+        },
+        "module": "nvidia-cusparselt-cu12",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'nvidia-nccl-cu12' defined as a dependency but not used in the codebase"
+        },
+        "module": "nvidia-nccl-cu12",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'nvidia-nvjitlink-cu12' defined as a dependency but not used in the codebase"
+        },
+        "module": "nvidia-nvjitlink-cu12",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'nvidia-nvtx-cu12' defined as a dependency but not used in the codebase"
+        },
+        "module": "nvidia-nvtx-cu12",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'openai' defined as a dependency but not used in the codebase"
+        },
+        "module": "openai",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'orjson' defined as a dependency but not used in the codebase"
+        },
+        "module": "orjson",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'ormsgpack' defined as a dependency but not used in the codebase"
+        },
+        "module": "ormsgpack",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'packaging' defined as a dependency but not used in the codebase"
+        },
+        "module": "packaging",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'paho-mqtt' defined as a dependency but not used in the codebase"
+        },
+        "module": "paho-mqtt",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'pamqp' defined as a dependency but not used in the codebase"
+        },
+        "module": "pamqp",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'pathspec' defined as a dependency but not used in the codebase"
+        },
+        "module": "pathspec",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'pillow' defined as a dependency but not used in the codebase"
+        },
+        "module": "pillow",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'platformdirs' defined as a dependency but not used in the codebase"
+        },
+        "module": "platformdirs",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'playwright' defined as a dependency but not used in the codebase"
+        },
+        "module": "playwright",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'pluggy' defined as a dependency but not used in the codebase"
+        },
+        "module": "pluggy",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'priority' defined as a dependency but not used in the codebase"
+        },
+        "module": "priority",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'prometheus_client' defined as a dependency but not used in the codebase"
+        },
+        "module": "prometheus_client",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'propcache' defined as a dependency but not used in the codebase"
+        },
+        "module": "propcache",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'psycopg2-binary' defined as a dependency but not used in the codebase"
+        },
+        "module": "psycopg2-binary",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'pydantic-settings' defined as a dependency but not used in the codebase"
+        },
+        "module": "pydantic-settings",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'pydantic_core' defined as a dependency but not used in the codebase"
+        },
+        "module": "pydantic_core",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'pyee' defined as a dependency but not used in the codebase"
+        },
+        "module": "pyee",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'Pygments' defined as a dependency but not used in the codebase"
+        },
+        "module": "Pygments",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'pyogrio' defined as a dependency but not used in the codebase"
+        },
+        "module": "pyogrio",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'pyparsing' defined as a dependency but not used in the codebase"
+        },
+        "module": "pyparsing",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'pyproj' defined as a dependency but not used in the codebase"
+        },
+        "module": "pyproj",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'pytest' defined as a dependency but not used in the codebase"
+        },
+        "module": "pytest",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'pytest-asyncio' defined as a dependency but not used in the codebase"
+        },
+        "module": "pytest-asyncio",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'pytest-cov' defined as a dependency but not used in the codebase"
+        },
+        "module": "pytest-cov",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'python-dateutil' defined as a dependency but not used in the codebase"
+        },
+        "module": "python-dateutil",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'pytz' defined as a dependency but not used in the codebase"
+        },
+        "module": "pytz",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'PyYAML' defined as a dependency but not used in the codebase"
+        },
+        "module": "PyYAML",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'Quart' defined as a dependency but not used in the codebase"
+        },
+        "module": "Quart",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'regex' defined as a dependency but not used in the codebase"
+        },
+        "module": "regex",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'requests-toolbelt' defined as a dependency but not used in the codebase"
+        },
+        "module": "requests-toolbelt",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'rich' defined as a dependency but not used in the codebase"
+        },
+        "module": "rich",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'rich-toolkit' defined as a dependency but not used in the codebase"
+        },
+        "module": "rich-toolkit",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'rignore' defined as a dependency but not used in the codebase"
+        },
+        "module": "rignore",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'safetensors' defined as a dependency but not used in the codebase"
+        },
+        "module": "safetensors",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'scipy' defined as a dependency but not used in the codebase"
+        },
+        "module": "scipy",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'sentry-sdk' defined as a dependency but not used in the codebase"
+        },
+        "module": "sentry-sdk",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'shapely' defined as a dependency but not used in the codebase"
+        },
+        "module": "shapely",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'shellingham' defined as a dependency but not used in the codebase"
+        },
+        "module": "shellingham",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'six' defined as a dependency but not used in the codebase"
+        },
+        "module": "six",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'sniffio' defined as a dependency but not used in the codebase"
+        },
+        "module": "sniffio",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'starlette' defined as a dependency but not used in the codebase"
+        },
+        "module": "starlette",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'structlog' defined as a dependency but not used in the codebase"
+        },
+        "module": "structlog",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'sympy' defined as a dependency but not used in the codebase"
+        },
+        "module": "sympy",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'taskgroup' defined as a dependency but not used in the codebase"
+        },
+        "module": "taskgroup",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'tenacity' defined as a dependency but not used in the codebase"
+        },
+        "module": "tenacity",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'threadpoolctl' defined as a dependency but not used in the codebase"
+        },
+        "module": "threadpoolctl",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'tiktoken' defined as a dependency but not used in the codebase"
+        },
+        "module": "tiktoken",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'tokenizers' defined as a dependency but not used in the codebase"
+        },
+        "module": "tokenizers",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'tomli' defined as a dependency but not used in the codebase"
+        },
+        "module": "tomli",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'torch' defined as a dependency but not used in the codebase"
+        },
+        "module": "torch",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'tqdm' defined as a dependency but not used in the codebase"
+        },
+        "module": "tqdm",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'transformers' defined as a dependency but not used in the codebase"
+        },
+        "module": "transformers",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'triton' defined as a dependency but not used in the codebase"
+        },
+        "module": "triton",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'typer' defined as a dependency but not used in the codebase"
+        },
+        "module": "typer",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'typing-inspect' defined as a dependency but not used in the codebase"
+        },
+        "module": "typing-inspect",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'typing-inspection' defined as a dependency but not used in the codebase"
+        },
+        "module": "typing-inspection",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'typing_extensions' defined as a dependency but not used in the codebase"
+        },
+        "module": "typing_extensions",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'tzdata' defined as a dependency but not used in the codebase"
+        },
+        "module": "tzdata",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'urllib3' defined as a dependency but not used in the codebase"
+        },
+        "module": "urllib3",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'uvicorn' defined as a dependency but not used in the codebase"
+        },
+        "module": "uvicorn",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'uvloop' defined as a dependency but not used in the codebase"
+        },
+        "module": "uvloop",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'watchfiles' defined as a dependency but not used in the codebase"
+        },
+        "module": "watchfiles",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'websockets' defined as a dependency but not used in the codebase"
+        },
+        "module": "websockets",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'Werkzeug' defined as a dependency but not used in the codebase"
+        },
+        "module": "Werkzeug",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'wsproto' defined as a dependency but not used in the codebase"
+        },
+        "module": "wsproto",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'xxhash' defined as a dependency but not used in the codebase"
+        },
+        "module": "xxhash",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'yarl' defined as a dependency but not used in the codebase"
+        },
+        "module": "yarl",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    },
+    {
+        "error": {
+            "code": "DEP002",
+            "message": "'zstandard' defined as a dependency but not used in the codebase"
+        },
+        "module": "zstandard",
+        "location": {
+            "file": "requirements.txt",
+            "line": null,
+            "column": null
+        }
+    }
+]

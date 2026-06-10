@@ -34,7 +34,17 @@ load_dotenv()
 
 templates = Jinja2Templates(directory="templates")
 
-agent = PHCAgent()
+# Lazy agent initialization - created only when first needed
+_agent = None
+
+def get_agent() -> PHCAgent:
+    """Get or create the PHC agent instance."""
+    global _agent
+    if _agent is None:
+        print("Initializing PHC agent...")
+        _agent = PHCAgent()
+        print("PHC agent initialized successfully")
+    return _agent
 
 
 rabbitmq_service = RabbitMQService()
@@ -65,8 +75,11 @@ service = WhatsAppBotService()
 @app.get("/")
 async def home(request: Request):
     """Landing page endpoint."""
-
-    return templates.TemplateResponse("index.html", {"request": request})
+    try:
+        return templates.TemplateResponse("index.html", {"request": request})
+    except Exception as e:
+        print(f"Error rendering template: {e}")
+        raise HTTPException(status_code=500, detail=f"Template rendering error: {str(e)}")
 
 
 class ChatRequest(BaseModel):
@@ -151,7 +164,8 @@ async def chat_endpoint(req: ChatRequest):
 
         # STEP 6: Invoke the agent (may use tools that create their own service contexts)
         print("--- Invoking agent ---")
-        agent_response_text = await agent.process_message(
+        agent_instance = get_agent()
+        agent_response_text = await agent_instance.process_message(
             whatsapp_number=whatsapp_number,
             user_message=user_message_text,
             user_context=agent_context,
@@ -220,6 +234,24 @@ async def chat_endpoint(req: ChatRequest):
 
         # STEP 8: Clean response (remove report block) for user display
         user_response = clean_response_for_user(agent_response_text)
+        
+        # Parse for structured content (charts, tables)
+        chart_url = None
+        table_data = None
+        
+        # Check for chart URL in response
+        import re
+        chart_url_match = re.search(r'\[CHART_URL:(.*?)\]', agent_response_text)
+        if chart_url_match:
+            chart_url = chart_url_match.group(1)
+        
+        # Check for table data in response
+        table_data_match = re.search(r'\[TABLE_DATA:(.*?)\]', agent_response_text)
+        if table_data_match:
+            try:
+                table_data = json.loads(table_data_match.group(1))
+            except:
+                pass
 
         # STEP 9: Save the cleaned response to database
         # This service call commits its own transaction
@@ -234,11 +266,13 @@ async def chat_endpoint(req: ChatRequest):
 
         print(f"--- Response saved and sent ---")
 
-        # Return response
+        # Return response with structured content support
         return {
             "response": user_response,
             "pdf_generated": report_data is not None,
-            "pdf_info": pdf_info,
+            "pdf_url": pdf_info.get("path") if pdf_info and pdf_info.get("generated") else None,
+            "chart_url": chart_url,
+            "table_data": table_data,
             "status": "success",
         }
 

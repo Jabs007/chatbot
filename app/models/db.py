@@ -114,8 +114,22 @@ class DatabaseConfig:
             db.close()
 
 
-# Global database instance
-db_config = DatabaseConfig()
+# Lazy database configuration initialization
+_db_config = None
+
+def get_db_config():
+    """Get or create the DatabaseConfig instance."""
+    global _db_config
+    if _db_config is None:
+        _db_config = DatabaseConfig()
+    return _db_config
+
+# For backward compatibility
+class _DBConfigProxy:
+    def __getattr__(self, name):
+        return getattr(get_db_config(), name)
+
+db_config = _DBConfigProxy()
 
 
 # Database initialization and seeding

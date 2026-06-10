@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -7,113 +7,80 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <style>
-      body {
-        font-family: "Inter", sans-serif;
-      }
-      /* Simple scrollbar styling for a better look */
-      #chat-window::-webkit-scrollbar {
-        width: 6px;
-      }
-      #chat-window::-webkit-scrollbar-track {
-        background: #f1f5f9;
-      }
-      #chat-window::-webkit-scrollbar-thumb {
-        background: #94a3b8;
-        border-radius: 3px;
-      }
-      #chat-window::-webkit-scrollbar-thumb:hover {
-        background: #64748b;
-      }
+      body { font-family: "Inter", sans-serif; }
+      #chat-window::-webkit-scrollbar { width: 6px; }
+      #chat-window::-webkit-scrollbar-track { background: #f1f5f9; }
+      #chat-window::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+      #chat-window::-webkit-scrollbar-thumb:hover { background: #64748b; }
+      .quick-prompt-btn { transition: transform 160ms ease-out, background-color 200ms ease-out; }
+      .quick-prompt-btn:active { transform: scale(0.97); }
     </style>
   </head>
   <body class="bg-slate-100 flex items-center justify-center min-h-screen">
-    <div
-      class="w-full max-w-2xl h-[90vh] flex flex-col bg-white rounded-2xl shadow-2xl m-4"
-    >
-      <!-- Header -->
-      <header
-        class="p-4 border-b border-slate-200 flex items-center justify-between flex-shrink-0"
-      >
-        <div>
-          <h1 class="text-xl font-bold text-slate-800">PHC Data Assistant</h1>
-          <p class="text-sm text-slate-500">Your AI-powered UHC data partner</p>
+    <div class="w-full max-w-2xl h-[90vh] flex flex-col bg-white rounded-2xl shadow-2xl m-4">
+      <header class="p-4 border-b border-slate-200 flex items-center justify-between flex-shrink-0 bg-gradient-to-r from-indigo-600 to-purple-600">
+        <div class="text-white">
+          <h1 class="text-xl font-bold">PHC Data Assistant</h1>
+          <p class="text-sm opacity-90">Your AI-powered UHC data partner</p>
         </div>
-        <div class="w-1/2">
-          <label
-            for="whatsapp-number"
-            class="block text-sm font-medium text-slate-600 mb-1"
-            >WhatsApp Number</label
-          >
-          <input
-            type="tel"
-            id="whatsapp-number"
-            name="whatsapp-number"
-            class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
-            placeholder="+14155238886"
-            value="+14155238886"
-          />
+        <div class="flex items-center gap-3">
+          <div class="flex items-center gap-2">
+            <span class="relative flex h-3 w-3">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+            </span>
+            <span class="text-white text-xs">Online</span>
+          </div>
+          <div class="flex items-center gap-2 bg-white/20 backdrop-blur-sm px-3 py-2 rounded-lg">
+            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            <input type="tel" id="whatsapp-number" class="bg-transparent text-white text-sm placeholder-white/70 focus:outline-none w-32" placeholder="+254..." value="+14155238886" />
+          </div>
         </div>
       </header>
 
-      <!-- Chat Window -->
       <main id="chat-window" class="flex-1 p-6 overflow-y-auto space-y-6">
-        <!-- Bot Welcome Message -->
         <div class="flex items-start gap-3">
-          <div
-            class="bg-indigo-500 text-white p-2 rounded-full flex-shrink-0 h-10 w-10 flex items-center justify-center"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              class="h-6 w-6"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
-              />
+          <div class="bg-indigo-500 text-white p-2 rounded-full flex-shrink-0 h-10 w-10 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
             </svg>
           </div>
           <div class="bg-slate-200 rounded-lg p-3 max-w-lg">
-            <p class="text-sm text-slate-800">
-              Hello! I'm your PHC Data Assistant. How can I help you with UHC
-              data today? You can ask about performance scores, facility data,
-              or set alerts.
-            </p>
+            <p class="text-sm text-slate-800 mb-3">Hello! I am your PHC Data Assistant. How can I help you with UHC data today?</p>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="sendQuickPrompt('What is the PHC performance score for Nakuru?')" class="quick-prompt-btn px-3 py-1.5 bg-indigo-100 text-indigo-700 rounded-full text-xs hover:bg-indigo-200 flex items-center gap-1.5 font-medium">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                PHC Performance Score
+              </button>
+              <button onclick="sendQuickPrompt('Show me ANC coverage by subcounty')" class="quick-prompt-btn px-3 py-1.5 bg-indigo-100 text-indigo-700 rounded-full text-xs hover:bg-indigo-200 flex items-center gap-1.5 font-medium">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                ANC Coverage
+              </button>
+              <button onclick="sendQuickPrompt('List all facilities in Gilgil')" class="quick-prompt-btn px-3 py-1.5 bg-indigo-100 text-indigo-700 rounded-full text-xs hover:bg-indigo-200 flex items-center gap-1.5 font-medium">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                Facilities
+              </button>
+              <button onclick="sendQuickPrompt('Set alert for low performance')" class="quick-prompt-btn px-3 py-1.5 bg-indigo-100 text-indigo-700 rounded-full text-xs hover:bg-indigo-200 flex items-center gap-1.5 font-medium">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
+                Set Alert
+              </button>
+            </div>
           </div>
         </div>
-        <!-- Dynamic messages will be added here -->
       </main>
 
-      <!-- Message Input Form -->
-      <footer class="p-4 border-t border-slate-200 bg-slate-50">
-        <form id="chat-form" class="flex items-center gap-4">
-          <input
-            type="text"
-            id="message-input"
-            class="flex-1 w-full px-4 py-3 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
-            placeholder="Ask about 'PHC performance score'..."
-            autocomplete="off"
-          />
-          <button
-            type="submit"
-            class="bg-indigo-600 text-white font-semibold px-6 py-3 rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-150 ease-in-out disabled:bg-indigo-300 disabled:cursor-not-allowed"
-          >
+      <footer class="p-4 border-t border-slate-200 bg-white">
+        <form id="chat-form" class="flex items-center gap-3">
+          <input type="text" id="message-input" class="flex-1 px-4 py-3 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition text-sm" placeholder="Ask about PHC performance, ANC coverage, or facilities..." autocomplete="off" />
+          <button type="submit" class="bg-indigo-600 text-white font-semibold px-6 py-3 rounded-xl hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-150 ease-in-out disabled:bg-indigo-300 disabled:cursor-not-allowed flex items-center gap-2 active:scale-95">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"/></svg>
             Send
           </button>
         </form>
-        <div
-          id="error-message"
-          class="text-red-600 text-sm mt-2 text-center"
-        ></div>
+        <div id="error-message" class="text-red-600 text-sm mt-2 text-center"></div>
+        <div class="text-xs text-slate-400 text-center mt-2">Powered by <span class="font-semibold">NVIDIA Qwen AI</span> - Connected to PostgreSQL + ClickHouse</div>
       </footer>
     </div>
 
@@ -125,125 +92,88 @@
       const errorMessageDiv = document.getElementById("error-message");
       const sendButton = chatForm.querySelector('button[type="submit"]');
 
-      // --- Function to add a message to the chat window ---
+      function sendQuickPrompt(prompt) {
+        messageInput.value = prompt;
+        chatForm.dispatchEvent(new Event('submit'));
+      }
+
       function addMessage(text, sender) {
-        // Safety check: ensure text is a string
-        if (text === undefined || text === null) {
-          text = "No response received.";
+        let chartUrl = null, pdfUrl = null, tableData = null;
+        if (typeof text === 'string') {
+          const chartMatch = text.match(/\[CHART:(.*?)\]/i);
+          const pdfMatch = text.match(/\[PDF:(.*?)\]/i);
+          const tableMatch = text.match(/\[TABLE:([\s\S]*?)\]/i);
+          if (chartMatch) { chartUrl = chartMatch[1]; text = text.replace(chartMatch[0], '').trim(); }
+          if (pdfMatch) { pdfUrl = pdfMatch[1]; text = text.replace(pdfMatch[0], '').trim(); }
+          if (tableMatch) { try { tableData = JSON.parse(tableMatch[1]); text = text.replace(tableMatch[0], '').trim(); } catch (e) { console.error('Failed to parse table data:', e); } }
         }
-        if (typeof text !== "string") {
-          text = String(text);
-        }
+        if (text === undefined || text === null) text = "No response received.";
+        if (typeof text !== "string") text = String(text);
 
         const messageElement = document.createElement("div");
         messageElement.classList.add("flex", "items-start", "gap-3");
 
-        let messageContent;
         if (sender === "user") {
           messageElement.classList.add("justify-end");
-          messageContent = `
-                    <div class="bg-indigo-600 text-white rounded-lg p-3 max-w-lg">
-                        <p class="text-sm">${text}</p>
-                    </div>
-                `;
+          messageElement.innerHTML = '<div class="bg-indigo-600 text-white rounded-lg p-3 max-w-lg"><p class="text-sm">' + text + '</p></div>';
         } else {
-          // bot or loading
-          const botIcon = `
-                    <div class="bg-indigo-500 text-white p-2 rounded-full flex-shrink-0 h-10 w-10 flex items-center justify-center">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-                        </svg>
-                    </div>`;
-
+          const botIcon = '<div class="bg-indigo-500 text-white p-2 rounded-full flex-shrink-0 h-10 w-10 flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg></div>';
           if (sender === "loading") {
             messageElement.id = "loading-indicator";
-            messageContent = `
-                        ${botIcon}
-                        <div class="bg-slate-200 rounded-lg p-3 max-w-lg">
-                            <p class="text-sm text-slate-500 animate-pulse">Typing...</p>
-                        </div>
-                    `;
+            messageElement.innerHTML = botIcon + '<div class="bg-slate-200 rounded-lg p-3 max-w-lg"><p class="text-sm text-slate-500 animate-pulse">Thinking...</p></div>';
           } else {
-            // bot
-            const safeText = text || "No response received.";
-            messageContent = `
-                        ${botIcon}
-                        <div class="bg-slate-200 rounded-lg p-3 max-w-lg">
-                            <p class="text-sm text-slate-800">${safeText.replace(
-                              /\n/g,
-                              "<br>"
-                            )}</p>
-                        </div>
-                    `;
+            let contentHtml = '';
+            if (text) contentHtml += '<p class="text-sm text-slate-800 mb-3">' + text.replace(/\n/g, "<br>") + '</p>';
+            if (tableData && Array.isArray(tableData) && tableData.length > 0) {
+              contentHtml += '<div class="overflow-x-auto max-h-64"><table class="min-w-full text-xs"><thead class="bg-slate-100">';
+              const headers = Object.keys(tableData[0]);
+              contentHtml += headers.map(h => '<th class="px-2 py-1 text-left font-semibold">' + h + '</th>').join('');
+              contentHtml += '</thead><tbody>';
+              tableData.forEach(row => { contentHtml += '<tr class="border-t">'; headers.forEach(h => contentHtml += '<td class="px-2 py-1">' + (row[h] || '') + '</td>'); contentHtml += '</tr>'; });
+              contentHtml += '</tbody></table></div>';
+            }
+            if (chartUrl) {
+              contentHtml += '<div class="mt-3"><img src="' + chartUrl + '" alt="Chart" class="max-w-full rounded-lg shadow-sm" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><p class="text-xs text-red-500 hidden">Chart image unavailable</p></div>';
+            }
+            if (pdfUrl) contentHtml += '<div class="mt-3"><a href="' + pdfUrl + '" target="_blank" class="inline-flex items-center px-3 py-2 bg-red-50 text-red-700 rounded-lg hover:bg-red-100 transition"><svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-4 3 4 4-4 3 4z" clip-rule="evenodd"/></svg>View Report (PDF)</a></div>';
+            messageElement.innerHTML = botIcon + '<div class="bg-slate-200 rounded-lg p-3 max-w-lg">' + contentHtml + '</div>';
           }
         }
-
-        messageElement.innerHTML = messageContent;
         chatWindow.appendChild(messageElement);
-        chatWindow.scrollTop = chatWindow.scrollHeight; // Auto-scroll
+        chatWindow.scrollTop = chatWindow.scrollHeight;
         return messageElement;
       }
 
-      // --- Handle form submission ---
-      chatForm.addEventListener("submit", async (e) => {
-        e.preventDefault();
-
-        const messageText = messageInput.value.trim();
-        const whatsappNumber = whatsappNumberInput.value.trim();
-
-        if (!messageText || !whatsappNumber) {
-          errorMessageDiv.textContent =
-            "Please enter a WhatsApp number and a message.";
-          return;
-        }
-
-        errorMessageDiv.textContent = ""; // Clear previous errors
+      async function handleSubmit(messageText) {
+        if (!messageText) return;
         addMessage(messageText, "user");
         messageInput.value = "";
         sendButton.disabled = true;
-
+        errorMessageDiv.textContent = "";
         const loadingIndicator = addMessage("...", "loading");
-
         try {
-          const response = await fetch("/chat", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              whatsapp_number: whatsappNumber,
-              message: messageText,
-            }),
-          });
-
-          // Remove loading indicator
+          const response = await fetch("/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ whatsapp_number: whatsappNumberInput.value.trim(), message: messageText }) });
           loadingIndicator.remove();
-
-          if (!response.ok) {
-            const errorData = await response.json();
-            throw new Error(
-              errorData.error || `HTTP error! Status: ${response.status}`
-            );
-          }
-
-const data = await response.json();
-           const botMessage = data.response || data.error || "No response received.";
-           addMessage(botMessage, "bot");
+          if (!response.ok) { const errorData = await response.json(); throw new Error(errorData.error || "HTTP error! Status: " + response.status); }
+          const data = await response.json();
+          let responseText = data.response || data.error || "No response received.";
+          if (data.chart_url) responseText += "[CHART:" + data.chart_url + "]";
+          if (data.pdf_url) responseText += "[PDF:" + data.pdf_url + "]";
+          if (data.table_data) responseText += "[TABLE:" + JSON.stringify(data.table_data) + "]";
+          addMessage(responseText, "bot");
         } catch (error) {
           console.error("Fetch error:", error);
-          // Ensure loading indicator is removed on error too
           const loading = document.getElementById("loading-indicator");
           if (loading) loading.remove();
-
-          addMessage(
-            `Sorry, I encountered an error: ${error.message}. Please try again.`,
-            "bot"
-          );
+          addMessage("Error: " + error.message + ". Please try again.", "bot");
         } finally {
           sendButton.disabled = false;
           messageInput.focus();
         }
-      });
+      }
+
+      chatForm.addEventListener("submit", (e) => { e.preventDefault(); handleSubmit(messageInput.value.trim()); });
+      window.sendQuickPrompt = function(prompt) { handleSubmit(prompt); };
     </script>
   </body>
 </html>

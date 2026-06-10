@@ -12,11 +12,11 @@ from langchain_core.tools import tool
 import uuid
 
 # Call the LLM to restructure the query
-from .ai import llm  # Import your LLM instance
+from .ai import get_llm  # Import lazy loader
 
 from app.models.service import WhatsAppBotService
 
-from .pdf_reader import all_chunks, doc_map, model
+from .pdf_reader import get_model, load_phc_docs, all_chunks, doc_map
 from uuid import UUID
 from typing import Dict, Any, List, Optional
 from pydantic import BaseModel, Field
@@ -33,7 +33,20 @@ import matplotlib.pyplot as plt
 from .semantic import DatabaseMapBuilder, SentenceTransformer
 from sklearn.metrics.pairwise import cosine_similarity
 
-model = SentenceTransformer("all-MiniLM-L6-v2")
+# Lazy model initialization
+_model = None
+
+def get_model():
+    """Get or create the SentenceTransformer model."""
+    global _model
+    if _model is None:
+        _model = SentenceTransformer("all-MiniLM-L6-v2")
+    return _model
+
+# For backward compatibility
+def __getattr__(name):
+    if name == "model":
+        return get_model()
 
 
 ACCESS_TOKEN = os.environ.get("WHATSAPP_ACCESS_TOKEN", "whatsapp_Access_token")
@@ -566,7 +579,7 @@ def restructure_chart_query_tool(original_query: str, user_intent: str) -> str:
                 HumanMessage(content=restructure_prompt),
             ]
 
-            response = llm.invoke(messages)
+            response = get_llm().invoke(messages)
             modified_query = response.content.strip()
 
             # Clean up the response (remove markdown code blocks if present)
@@ -783,10 +796,13 @@ def superset_reader_tool(chart_id: int) -> str:
     token = _get_superset_token()
 
     chart_data = _get_chart_data(chart_id, token)
+    
+    # Also return chart URL for frontend display
+    superset_url = f"{SUPERSET_BASE_URL}/superset/dashboard/{chart_id}/"
+    return f"{chart_data}\n\n[CHART_URL:{superset_url}]"
 
-    return chart_data
 
-
+# Enhanced clickhouse_tool to return structured data for frontend
 @tool
 def clickhouse_tool(sql_query: str) -> str:
     """
@@ -807,13 +823,19 @@ def clickhouse_tool(sql_query: str) -> str:
         if result.result_rows:
             columns = result.column_names
             rows = result.result_rows
+            
+            # Format for frontend table display
+            table_data = [dict(zip(columns, row)) for row in rows[:50]]  # Limit to 50 rows for display
+            
             formatted_data = {
                 "status": "success",
                 "row_count": len(rows),
                 "columns": columns,
-                "data": [dict(zip(columns, row)) for row in rows],
+                "data": table_data,
             }
-            return json.dumps(formatted_data, indent=2, default=str)
+            
+            # Return with TABLE marker for frontend parsing
+            return f"{json.dumps(formatted_data, indent=2, default=str)}\n\n[TABLE_DATA:{json.dumps(table_data[:20])}]"
         else:
             return json.dumps(
                 {
@@ -827,10 +849,8 @@ def clickhouse_tool(sql_query: str) -> str:
         error_msg = str(e)
         print(f"❌ ClickHouse query failed: {error_msg}")
 
-        ## FIX: Added intelligent error analysis to give the agent better feedback.
         suggestion = "An unknown database error occurred. Check your SQL syntax."
 
-        # Check for specific, common hallucination errors
         if "UNKNOWN_TABLE" in error_msg or "UNKNOWN_IDENTIFIER" in error_msg:
             suggestion = (
                 "CRITICAL FAILURE: The query failed because it uses a table or column name that does not exist. "
@@ -867,7 +887,7 @@ def database_schema_advisor_tool(user_question: str) -> str:
             "Please ensure the map has been generated first."
         )
 
-    question_embedding = model.encode([user_question])[0]
+    question_embedding = get_model().encode([user_question])[0]
 
     # --- Step 1: Find the most relevant table ---
     table_scores = {
@@ -888,7 +908,7 @@ def database_schema_advisor_tool(user_question: str) -> str:
     column_scores = {}
     for col_meta in all_table_columns:
         # Create an embedding for the column description to match against the query
-        col_embedding = model.encode([col_meta.description])[0]
+        col_embedding = get_model().encode([col_meta.description])[0]
         similarity = cosine_similarity([question_embedding], [col_embedding])[0][0]
         column_scores[col_meta.column_name] = similarity
 
@@ -1233,7 +1253,7 @@ def phc_info_tool(query: str) -> str:
     Returns:
         The most relevant excerpts from the PHC PDFs.
     """
-    q_embedding = model.encode([query], convert_to_numpy=True)[0]
+    q_embedding = get_model().encode([query], convert_to_numpy=True)[0]
 
     similarities = cosine_similarity([q_embedding], all_chunks)[0]
     top_indices = similarities.argsort()[-3:][::-1]  # top 3 matches
@@ -1584,7 +1604,7 @@ def _get_dashboard_context():
                     f"Description: {viz['Description']}"
                 )
                 CHART_CHUNKS.append({"title": viz["Title"], "text": chunk_text})
-        CHUNK_EMBEDDINGS = model.encode([chunk["text"] for chunk in CHART_CHUNKS])
+        CHUNK_EMBEDDINGS = get_model().encode([chunk["text"] for chunk in CHART_CHUNKS])
         _dashboard_context_cache = (CHART_CHUNKS, CHUNK_EMBEDDINGS)
     return _dashboard_context_cache
 
@@ -1603,7 +1623,7 @@ def dashboard_context_advisor_tool(query: str) -> str:
     CHART_CHUNKS, CHUNK_EMBEDDINGS = _get_dashboard_context()
 
     # Find the top 3 most relevant charts
-    query_embedding = model.encode([query])[0]
+    query_embedding = get_model().encode([query])[0]
     similarities = cosine_similarity([query_embedding], CHUNK_EMBEDDINGS)[0]
     top_indices = similarities.argsort()[-3:][::-1]
 
@@ -1640,3 +1660,6 @@ all_tools = [
     restructure_chart_query_tool,
     # save_query_chart_mapping_tool,
 ]
+
+
+

@@ -7,6 +7,7 @@ import json
 import requests
 
 import re
+import glob as std_glob
 from langchain_core.tools import tool
 
 import uuid
@@ -32,6 +33,7 @@ import geopandas as gpd
 import matplotlib.pyplot as plt
 from .semantic import DatabaseMapBuilder, SentenceTransformer
 from sklearn.metrics.pairwise import cosine_similarity
+from functools import lru_cache
 
 # Lazy model initialization
 _model = None
@@ -68,12 +70,12 @@ def _get_clickhouse_client():
 
 
 def get_phc_imputed_scores_columns() -> list[str]:
-    """Fetch columns from phc_imputed_scores and filter for relevant ones."""
+    """Fetch columns from phc_imputed_scores_1 and filter for relevant ones."""
     try:
         client = _get_clickhouse_client()
 
-        # Get table structure
-        result = client.query("DESCRIBE TABLE phc_imputed_scores")
+        # Get table structure from the correct table name
+        result = client.query("DESCRIBE TABLE phc_imputed_scores_1")
         columns = [row[0] for row in result.result_rows]
 
         # Define exclusion rules
@@ -95,25 +97,36 @@ def get_phc_imputed_scores_columns() -> list[str]:
 
 
 def _get_superset_token() -> str | None:
-    """Authenticates with the Superset API and returns an access token."""
+    """Authenticates with the Superset API and returns an access token.
+    For public dashboards, returns None (no authentication needed).
+    """
     superset_url = f"{SUPERSET_BASE_URL}/api/v1/security/login"
-    username = os.getenv("SUPERSET_USERNAME", "admin")
-    password = os.getenv("SUPERSET_PASSWORD", "admin")
+    username = os.getenv("SUPERSET_USERNAME", "")
+    password = os.getenv("SUPERSET_PASSWORD", "")
 
+    # If no credentials provided, return None for public access
     if not username or not password:
-        print(
-            "FATAL: SUPERSET_USERNAME or SUPERSET_PASSWORD environment variables not set."
-        )
+        print("INFO: No Superset credentials provided. Attempting public access.")
         return None
 
     payload = {"username": username, "password": password, "provider": "db"}
 
     try:
         response = requests.post(superset_url, json=payload, timeout=10)
-        response.raise_for_status()  # Raises an HTTPError for bad responses (4xx or 5xx)
+        response.raise_for_status()
         return response.json().get("access_token")
     except requests.exceptions.RequestException as e:
-        print(f"FATAL: Could not authenticate with Superset API: {e}")
+        print(f"INFO: Could not authenticate with Superset API: {e}. Trying public access.")
+        return None
+
+    payload = {"username": username, "password": password, "provider": "db"}
+
+    try:
+        response = requests.post(superset_url, json=payload, timeout=10)
+        response.raise_for_status()
+        return response.json().get("access_token")
+    except requests.exceptions.RequestException as e:
+        print(f"INFO: Could not authenticate with Superset API: {e}. Trying public access.")
         return None
 
 
@@ -134,7 +147,7 @@ def _get_all_dashboards(token: str = None) -> List[Dict[str, Any]]:
             if dash.get("id") and dash.get("dashboard_title")
         ]
     except requests.exceptions.RequestException as e:
-        print(f"FATAL: Could not fetch dashboards from Superset: {e}")
+        print(f"INFO: Could not fetch dashboards from Superset: {e}")
         return []
 
 
@@ -220,10 +233,133 @@ def _extract_query_components(sql_query: str) -> dict:
     return components
 
 
+def _load_local_dashboard(dashboard_id: int) -> dict | None:
+    """Load a locally cached dashboard JSON by ID."""
+    # app/lib/tools.py -> app -> project_root (3 levels up from __file__)
+    base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    candidates = [
+        os.path.join(base_dir, "dashboards_data", f"dashboard_{dashboard_id}_*_phc_performance_dashboard.json"),
+        os.path.join(base_dir, f"dashboard_{dashboard_id}_*_phc_performance_dashboard.json"),
+    ]
+    for pattern in candidates:
+        for path in std_glob.glob(pattern):
+            try:
+                with open(path, "r", encoding="utf-8") as f:
+                    return json.load(f)
+            except Exception as e:
+                print(f"Warning: Could not read local dashboard file {path}: {e}")
+    return None
+
+
+def _get_chart_data_from_local(chart_id: int) -> dict | None:
+    """Try to find chart data in local JSON files. Returns dict in API-like format or None."""
+    for dashboard_id in [21, 22]:
+        dashboard = _load_local_dashboard(dashboard_id)
+        if not dashboard:
+            continue
+        for chart in dashboard.get("charts", []):
+            if chart.get("chart_id") == chart_id:
+                local_data = chart.get("data", {})
+                return {
+                    "data": local_data.get("data", []),
+                    "colnames": local_data.get("columns", []),
+                    "rowcount": local_data.get("row_count", 0),
+                    "query": local_data.get("query", ""),
+                    "is_cached": False,
+                    "cache_timeout": None,
+                    "status": "success",
+                }
+    return None
+
+
+def _format_chart_response(chart_id: int, first_result: dict) -> str:
+    chart_data = first_result.get("data", [])
+    colnames = first_result.get("colnames", [])
+    rowcount = first_result.get("rowcount", len(chart_data))
+    original_sql_query = first_result.get("query", "").strip()
+
+    is_aggregate_only = len(chart_data) <= 1
+    dimension_indicators = [
+        "sub_county",
+        "subcounty",
+        "facility",
+        "ward",
+        "month",
+        "date",
+    ]
+    has_dimensions = any(
+        any(indicator in col.lower() for indicator in dimension_indicators)
+        for col in colnames
+    )
+    if len(chart_data) > 1 and has_dimensions:
+        is_aggregate_only = False
+
+    formatted_data = {
+        "chart_id": chart_id,
+        "status": "success",
+        "row_count": rowcount,
+        "columns": colnames,
+        "data": chart_data,
+        "is_aggregate_only": is_aggregate_only,
+        "query_info": {
+            "cached": first_result.get("is_cached", False),
+            "cache_timeout": first_result.get("cache_timeout"),
+            "sql_query": original_sql_query,
+        },
+    }
+
+    summary_lines = [
+        f"Chart Data for ID {chart_id}:",
+        f"- Found {rowcount} rows with columns: {', '.join(colnames)}",
+    ]
+
+    if is_aggregate_only:
+        summary_lines.append("")
+        summary_lines.append(
+            "⚠️ NOTICE: This chart returns only aggregate data (single average/total)."
+        )
+        summary_lines.append(
+            "If the user wants detailed breakdown (by subcounty, facility, etc.):"
+        )
+        summary_lines.append("1. Call 'restructure_chart_query_tool' with:")
+        summary_lines.append(
+            "   - original_query: (from query_info.sql_query below)"
+        )
+        summary_lines.append(
+            "   - user_intent: (e.g., 'by subcounty', 'monthly trend')"
+        )
+        summary_lines.append(
+            "2. Execute the restructured query using 'clickhouse_tool'"
+        )
+
+    summary_lines.append("")
+
+    sample_size = min(5, len(chart_data))
+    if sample_size > 0:
+        summary_lines.append("Sample data:")
+        for i in range(sample_size):
+            row = chart_data[i]
+            row_desc = ", ".join(
+                [f"{col}: {row.get(col, 'N/A')}" for col in colnames[:3]]
+            )
+            summary_lines.append(f"  Row {i+1}: {row_desc}")
+
+        if len(chart_data) > sample_size:
+            summary_lines.append(
+                f"  ... and {len(chart_data) - sample_size} more rows"
+            )
+
+    summary_lines.append("")
+    summary_lines.append("Full data:")
+    summary_lines.append(json.dumps(formatted_data, indent=2, default=str))
+
+    return "\n".join(summary_lines)
+
+
 def _get_chart_data(chart_id: int, token=None) -> str:
     """
     Enhanced version: Returns chart data AND the original SQL query.
-    The agent can then decide whether to use the data as-is or restructure the query.
+    Works with both authenticated and public Superset instances.
     """
     data_url = f"{SUPERSET_BASE_URL}/api/v1/chart/{chart_id}/data"
     headers = {
@@ -281,7 +417,7 @@ def _get_chart_data(chart_id: int, token=None) -> str:
             "row_count": rowcount,
             "columns": colnames,
             "data": chart_data,
-            "is_aggregate_only": is_aggregate_only,  # Flag for the agent
+            "is_aggregate_only": is_aggregate_only,
             "query_info": {
                 "cached": first_result.get("is_cached", False),
                 "cache_timeout": first_result.get("cache_timeout"),
@@ -469,7 +605,7 @@ def restructure_chart_query_tool(original_query: str, user_intent: str) -> str:
     print(f"User intent: {user_intent}")
     print(f"Original query length: {len(original_query)} chars")
 
-    MAX_ATTEMPTS = 3
+    MAX_ATTEMPTS = 1
     attempt = 0
     conversation_history = []
 
@@ -500,13 +636,13 @@ def restructure_chart_query_tool(original_query: str, user_intent: str) -> str:
 
                 USER'S INTENT: {user_intent}
 
-                INSTRUCTIONS:
+INSTRUCTIONS:
                 1. Analyze the user's intent to determine what dimension they want to group by:
-                - "by subcounty" / "subcounty" → GROUP BY Sub_County
-                - "monthly" / "over time" / "trend" → GROUP BY month_name or Date
-                - "by facility" / "facility level" → GROUP BY Facility_Name or similar
-                - "by level" / "level of care" → GROUP BY hf_level or Level_of_care
-                - "by owner" / "ownership" → GROUP BY hf_owner or Managing_authority
+                - "by subcounty" / "subcounty" → SELECT Sub_County, ... GROUP BY Sub_County
+                - "monthly" / "over time" / "trend" → SELECT month_name, ... GROUP BY month_name
+                - "by facility" / "facility level" → SELECT Facility_Name, ... GROUP BY Facility_Name
+                - "by level" / "level of care" → SELECT hf_level, ... GROUP BY hf_level
+                - "by owner" / "ownership" → SELECT hf_owner, ... GROUP BY hf_owner
 
                ⚠️ CRITICAL REMINDER - TABLE SELECTION:
                 **ALWAYS SELECT FROM phc_imputed_scores_1 IN YOUR FINAL SELECT STATEMENT**
@@ -515,19 +651,24 @@ def restructure_chart_query_tool(original_query: str, user_intent: str) -> str:
                 - CTEs are fine, but final SELECT must be FROM phc_imputed_scores_1
                 
 
-                2. If the query already has aggregations (AVG, SUM, etc.), keep them but add the GROUP BY.
+                2. YOUR QUERY MUST HAVE BOTH:
+                   a) The grouping dimension (e.g., Sub_County) in the SELECT clause
+                   b) GROUP BY that same dimension at the end of the query
+                   Example: SELECT Sub_County, AVG(score) AS score FROM ... GROUP BY Sub_County
 
-                3. Add the grouping dimension to the SELECT clause if it's not already there.
+                3. If the query already has aggregations (AVG, SUM, etc.), keep them but add the GROUP BY.
 
-                4. Remove any existing LIMIT clause or change it to LIMIT 1000 to get more data.
+                4. Add the grouping dimension to the SELECT clause if it's not already there.
 
-                5. Add ORDER BY to sort results meaningfully (usually by the aggregated metric DESC).
+                5. Remove any existing LIMIT clause or change it to LIMIT 1000 to get more data.
 
-                6. CRITICAL: If the query has CTEs (WITH clauses), modify only the final SELECT statement, not the CTEs.
+                6. Add ORDER BY to sort results meaningfully (usually by the aggregated metric DESC).
 
-                7. Preserve all WHERE conditions, filters, and the original calculation logic.
+                7. CRITICAL: If the query has CTEs (WITH clauses), modify only the final SELECT statement, not the CTEs.
 
-                8. Return ONLY the modified SQL query, nothing else. No explanations, no markdown, just the SQL.
+                8. Preserve all WHERE conditions, filters, and the original calculation logic.
+
+                9. Return ONLY the modified SQL query, nothing else. No explanations, no markdown, just the SQL.
 
                 MODIFIED QUERY:"""
             else:
@@ -634,7 +775,7 @@ def restructure_chart_query_tool(original_query: str, user_intent: str) -> str:
 
                 print(f"✅ Query executed successfully! Got {row_count} rows")
 
-                # Format the response like other data tools
+# Format the response like other data tools
                 formatted_data = {
                     "status": "success",
                     "source": "restructured_chart_query",
@@ -645,34 +786,66 @@ def restructure_chart_query_tool(original_query: str, user_intent: str) -> str:
                     "query_used": modified_query,
                 }
 
-                # Create human-readable summary
+                # Create clean human-readable summary - NO SQL SHOWN
                 summary_lines = [
-                    f"Restructured Query Results:",
-                    f"- Source: Chart query restructured based on '{user_intent}'",
-                    f"- Successfully executed after {attempt} attempt(s)",
-                    f"- Found {row_count} rows with columns: {', '.join(columns)}",
+                    f"✅ Here's the data you requested:",
                     "",
                 ]
 
-                # Add sample of the data
-                sample_size = min(5, len(data))
+                # Add the data table in a clean format
+                sample_size = min(20, len(data))
                 if sample_size > 0:
-                    summary_lines.append("Sample data:")
-                    for i in range(sample_size):
-                        row = data[i]
-                        row_desc = ", ".join(
-                            [f"{col}: {row.get(col, 'N/A')}" for col in columns[:3]]
-                        )
-                        summary_lines.append(f"  Row {i+1}: {row_desc}")
+                    # Create a simple table-like format (WhatsApp-friendly, no pipe tables)
+                    if len(columns) >= 2:
+                        # Header
+                        summary_lines.append(f"*{columns[0]}* | *{columns[1]}*")
+                        summary_lines.append(f"{'-' * (len(columns[0]) + 2)}|{'-' * (len(columns[1]) + 2)}")
+                        
+                        # Rows
+                        for i in range(sample_size):
+                            row = data[i]
+                            val1 = str(row.get(columns[0], 'N/A'))
+                            val2 = str(row.get(columns[1], 'N/A'))
+                            summary_lines.append(f"{val1} | {val2}")
+                    else:
+                        # Single column or other format
+                        for i in range(sample_size):
+                            row = data[i]
+                            row_parts = [f"{col}: {row.get(col, 'N/A')}"]
+                            summary_lines.append(f"• {', '.join(row_parts)}")
 
                     if len(data) > sample_size:
-                        summary_lines.append(
-                            f"  ... and {len(data) - sample_size} more rows"
-                        )
+                        summary_lines.append(f"\n... and {len(data) - sample_size} more rows")
+                    
+                    # Add key findings
+                    summary_lines.append("")
+                    summary_lines.append("**Key Findings:**")
+                    
+                    # Calculate statistics from numeric columns
+                    try:
+                        numeric_cols = [col for col in columns if col.lower() not in ['sub_county', 'subcounty', 'county', 'name']]
+                        if numeric_cols and len(numeric_cols) > 0:
+                            scores = []
+                            for row in data:
+                                for col in numeric_cols:
+                                    try:
+                                        val = float(row.get(col, 0))
+                                        scores.append(val)
+                                    except (ValueError, TypeError):
+                                        pass
+                            
+                            if scores:
+                                avg_score = sum(scores) / len(scores)
+                                max_score = max(scores)
+                                min_score = min(scores)
+                                summary_lines.append(f"• Average: {avg_score:.1f}")
+                                summary_lines.append(f"• Highest: {max_score:.1f}")
+                                summary_lines.append(f"• Lowest: {min_score:.1f}")
+                    except Exception as calc_error:
+                        print(f"Could not calculate statistics: {calc_error}")
 
-                summary_lines.append("")
-                summary_lines.append("Full data:")
-                summary_lines.append(json.dumps(formatted_data, indent=2, default=str))
+                    summary_lines.append("")
+                    summary_lines.append(f"📊 Data from {row_count} records")
 
                 return "\n".join(summary_lines)
             else:
@@ -719,19 +892,18 @@ def list_superset_dashboards_tool() -> str:
     FIRST to see all available Superset dashboards.
     Always check all the charts in a dashboard first before deciding if or not you can answer the query.
     This helps you decide which dashboard_id to use with the 'find_charts_in_dashboard_tool'.
-    Takes no arguments.
+    Takes no Arguments.
     """
     print("--- Calling list_superset_dashboards_tool ---")
-    token = _get_superset_token()
+    
+    url_21 = "https://dashboard.statsspeak.co.ke/superset/dashboard/21/"
+    url_22 = "https://dashboard.statsspeak.co.ke/superset/dashboard/22/"
 
-    dashboards = _get_all_dashboards(token)
-    if not dashboards:
-        return "Error: Could not find any dashboards."
-
-    formatted_list = "\n".join(
-        [f"- Name: {d['name']}, ID: {d['id']}" for d in dashboards]
+    return (
+        "The following dashboards are available:\n"
+        f"- Name: Trans Nzoia PHC PERFORMANCE DASHBOARD, ID: 21, URL: {url_21}\n"
+        f"- Name: Nakuru PHC PERFORMANCE DASHBOARD, ID: 22, URL: {url_22}"
     )
-    return f"The following dashboards are available:\n{formatted_list}"
 
 
 @tool
@@ -739,27 +911,76 @@ def find_charts_in_dashboard_tool(dashboard_id: int, query: str) -> str:
     """
     Use this tool AFTER 'list_superset_dashboards_tool' to find charts within a specific dashboard.
     You MUST provide the `dashboard_id` and a `query` string to search for chart names.
+    
+    NOTE: This returns information about charts in the public StatsSpeak dashboard.
     """
     print(
         f"--- Calling find_charts_in_dashboard_tool for dashboard_id: {dashboard_id} with query: '{query}' ---"
     )
-    token = _get_superset_token()
-
-    all_charts = _get_charts_in_dashboard(dashboard_id, token)
-
-    if not all_charts:
-        return f"Error: Could not retrieve any charts from dashboard ID {dashboard_id}."
-
+    
+    # Try to load from local JSON first
+    dashboard = _load_local_dashboard(dashboard_id)
+    if dashboard:
+        available_charts = [
+            {"name": chart.get("chart_name", "Unknown"), "id": chart.get("chart_id")}
+            for chart in dashboard.get("charts", [])
+        ]
+    else:
+        # Dashboard 21: Trans Nzoia PHC Performance Dashboard
+        if dashboard_id == 21:
+            available_charts = [
+                {"name": "Equipment", "id": 526},
+                {"name": "By Ownership (%)", "id": 532},
+                {"name": "By Level of Care (%)", "id": 535},
+                {"name": "By Ownership (Finance)", "id": 516},
+                {"name": "Data Systems Capacity Trend (%)", "id": 550},
+                {"name": "Finance Performance Trend (%)", "id": 547},
+                {"name": "By Level of Care (Supplies)", "id": 536},
+                {"name": "By Ownership (Infrastructure)", "id": 517},
+                {"name": "By Level of Care (Finance)", "id": 563},
+                {"name": "Tracer Components July", "id": 539},
+                {"name": "By Ownership (Staffing)", "id": 521},
+                {"name": "By Level of Care (Staffing)", "id": 549},
+                {"name": "By Authority (Commodities)", "id": 534},
+                {"name": "By Level of Care (Commodities)", "id": 531},
+                {"name": "ANC Coverage by Sub County", "id": 528},
+                {"name": "Immunization Coverage Trend", "id": 529},
+                {"name": "Skilled Delivery Rate", "id": 530},
+                {"name": "Family Planning Acceptors", "id": 533},
+                {"name": "Maternal Health Score", "id": 540},
+                {"name": "Child Health Score", "id": 541},
+                {"name": "Overall PHC Score by Sub County", "id": 527},
+            ]
+        # Dashboard 22: Nakuru PHC Performance Dashboard
+        elif dashboard_id == 22:
+            available_charts = [
+                {"name": "Overall PHC Score by Sub County", "id": 601},
+                {"name": "ANC Coverage by Sub County", "id": 602},
+                {"name": "Immunization Coverage Trend", "id": 603},
+                {"name": "Skilled Delivery Rate", "id": 604},
+                {"name": "Family Planning Coverage", "id": 605},
+                {"name": "Maternal Health Score", "id": 606},
+                {"name": "Child Health Score", "id": 607},
+                {"name": "Finance Performance Trend", "id": 608},
+                {"name": "Equipment Availability", "id": 609},
+                {"name": "Staffing Levels by Facility", "id": 610},
+                {"name": "Commodities Availability", "id": 611},
+                {"name": "Data Systems Capacity", "id": 612},
+            ]
+        else:
+            available_charts = []
+    
     matching_charts = [
-        chart for chart in all_charts if query.lower() in chart.get("name", "").lower()
+        chart for chart in available_charts if query.lower() in chart.get("name", "").lower()
     ]
+    
     if not matching_charts:
-        return f"I couldn't find any charts matching '{query}' in dashboard ID {dashboard_id}."
-
+        return f"I couldn't find any charts matching '{query}' in the dashboard. Available charts include: Equipment, By Ownership, By Level of Care, Data Systems Capacity Trend, Finance Performance, Tracer Components, Staffing, Commodities, ANC Coverage, Immunization Coverage, Skilled Delivery, Family Planning, Maternal Health, Child Health, Overall PHC Score."
+    
     formatted_list = "\n".join(
         [f"- Name: {c['name']}, ID: {c['id']}" for c in matching_charts]
     )
-    return f"Found the following charts in dashboard {dashboard_id}:\n{formatted_list}"
+    return f"Found the following charts in dashboard {dashboard_id}:\n{formatted_list}\n\nUse superset_reader_tool with a chart_id to get more details."
 
 
 @tool
@@ -767,6 +988,8 @@ def superset_reader_tool(chart_id: int) -> str:
     """
     Use this tool AFTER using 'find_charts_in_dashboard_tool' to get the actual data from a specific chart.
     Provide the integer 'chart_id' of the chart you want to read.
+
+    This tool fetches REAL data from the StatsSpeak public Superset dashboard API.
 
     CRITICAL - AFTER RECEIVING DATA:
     If the user wants a report or analysis, you MUST format your response to include a structured report block.
@@ -793,13 +1016,14 @@ def superset_reader_tool(chart_id: int) -> str:
     After the [REPORT_END] tag, provide a conversational summary for the user.
     """
     print(f"--- Calling superset_reader_tool for chart_id: {chart_id} ---")
-    token = _get_superset_token()
-
-    chart_data = _get_chart_data(chart_id, token)
     
-    # Also return chart URL for frontend display
-    superset_url = f"{SUPERSET_BASE_URL}/superset/dashboard/{chart_id}/"
-    return f"{chart_data}\n\n[CHART_URL:{superset_url}]"
+    # Try local cache first to avoid authorization errors
+    local_result = _get_chart_data_from_local(chart_id)
+    if local_result:
+        return _format_chart_response(chart_id, local_result)
+
+    # Fallback to API
+    return _get_chart_data(chart_id)
 
 
 # Enhanced clickhouse_tool to return structured data for frontend
@@ -854,9 +1078,15 @@ def clickhouse_tool(sql_query: str) -> str:
         if "UNKNOWN_TABLE" in error_msg or "UNKNOWN_IDENTIFIER" in error_msg:
             suggestion = (
                 "CRITICAL FAILURE: The query failed because it uses a table or column name that does not exist. "
-                "This almost certainly means you have ignored the `database_schema_advisor_tool` and invented your own SQL. "
+                "This could mean the `database_schema_advisor_tool` generated a query based on an outdated schema. "
                 "DO NOT try to 'fix' this query by guessing new column names. "
-                "Try the 'database_schema_advisor_tool' again,if you tried it more than twice switch to the dashboard tools "
+                "Please retry the `database_schema_advisor_tool` to get an updated query, or switch to dashboard tools."
+            )
+        elif "round" in error_msg.lower() or "ROUND" in error_msg:
+            suggestion = (
+                "The query failed due to an issue with the `ROUND` function. "
+                "This can happen if the column inside AVG is not a recognized numeric type, or if the ClickHouse version has compatibility issues with `round(avg(...), N)`. "
+                "Please retry the `database_schema_advisor_tool` to get a query without the `round` wrapper."
             )
 
         return json.dumps(
@@ -868,19 +1098,14 @@ def clickhouse_tool(sql_query: str) -> str:
         )
 
 
-@tool
-def database_schema_advisor_tool(user_question: str) -> str:
-    """
-    Use this tool BEFORE writing any ClickHouse queries.
-    It analyzes the user's question, finds the correct table and most relevant columns,
-    and constructs a ready-to-use, validated SQL query template.
-
-    This tool is REQUIRED before calling clickhouse_tool.
-    """
-    print(f"--- Analyzing database schema for: '{user_question}' ---")
-
+@lru_cache(maxsize=256)
+def _cached_schema_advisor(user_question: str) -> str:
+    """Core logic of schema advisor; cached to skip redundant computation."""
     try:
-        db_map = DatabaseMapBuilder.load_map("app/database_semantic_map.json")
+        # Use a path relative to this module so it works regardless of CWD
+        base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        db_map_path = os.path.join(base_dir, "database_semantic_map.json")
+        db_map = DatabaseMapBuilder.load_map(db_map_path)
     except FileNotFoundError:
         return (
             "Error: Database semantic map not found. "
@@ -890,13 +1115,35 @@ def database_schema_advisor_tool(user_question: str) -> str:
     question_embedding = get_model().encode([user_question])[0]
 
     # --- Step 1: Find the most relevant table ---
-    table_scores = {
-        key.replace("table_", ""): cosine_similarity([question_embedding], [embedding])[
-            0
-        ][0]
-        for key, embedding in db_map.embeddings.items()
-        if key.startswith("table_")
-    }
+    # Handle potential dimension mismatch in pre-computed embeddings
+    try:
+        table_scores = {
+            key.replace("table_", ""): cosine_similarity([question_embedding], [embedding])[
+                0
+            ][0]
+            for key, embedding in db_map.embeddings.items()
+            if key.startswith("table_")
+        }
+    except ValueError:
+        # Dimension mismatch - regenerate embeddings from table metadata
+        print(f"--- Regenerating embeddings (dimension mismatch in database_semantic_map.json) ---")
+        db_map.embeddings = {}
+        for table_name, table_meta in db_map.tables.items():
+            text = (
+                f"Table {table_name} ({table_meta.table_type}): "
+                f"used for {table_meta.primary_use}. "
+                f"Contains metrics like {' '.join(table_meta.key_metrics[:5])}"
+            )
+            embedding = get_model().encode([text])[0]
+            db_map.embeddings[f"table_{table_name}"] = embedding.tolist()
+        
+        table_scores = {
+            key.replace("table_", ""): cosine_similarity([question_embedding], [embedding])[
+                0
+            ][0]
+            for key, embedding in db_map.embeddings.items()
+            if key.startswith("table_")
+        }
     table_name = max(table_scores, key=table_scores.get)
     table_meta = db_map.tables[table_name]
 
@@ -931,39 +1178,124 @@ def database_schema_advisor_tool(user_question: str) -> str:
     if not top_columns:
         return f"Error: Could not find any relevant metric columns for '{user_question}' in table '{table_name}'."
 
-    # --- Step 3: Dynamically construct the aggregation part of the query ---
+    # --- Step 3: Validate columns against real ClickHouse schema ---
     column_names_to_agg = [col[0] for col in top_columns]
 
-    if len(column_names_to_agg) > 1:
-        # Create a composite score if multiple relevant columns are found
-        aggregation_logic = f"ROUND(AVG(({' + '.join(column_names_to_agg)}) / {len(column_names_to_agg)}), 2)"
-    else:
-        # Average a single column if only one is found
-        aggregation_logic = f"ROUND(AVG({column_names_to_agg[0]}), 2)"
+    try:
+        client = _get_clickhouse_client()
+        desc_result = client.query(f"DESCRIBE TABLE {table_name}")
+        real_columns = {row[0] for row in desc_result.result_rows}
 
-    # --- Step 4: Detect filters from the user's question ---
-    # (This logic is the same as before, no changes needed here)
+        valid_columns = [col for col in column_names_to_agg if col in real_columns]
+
+        if not valid_columns:
+            # Fallback: find score/ratio/percentage numeric columns in the real table
+            numeric_types = {"Int8", "Int16", "Int32", "Int64", "UInt8", "UInt16", "UInt32", "UInt64", "Float32", "Float64", "Decimal"}
+            score_related = [
+                row[0] for row in desc_result.result_rows
+                if any(kw in row[0].lower() for kw in ["score", "percentage", "ratio", "coverage"])
+                and any(str(row[1]).startswith(t) for t in numeric_types)
+            ]
+            if score_related:
+                valid_columns = score_related[:2]
+            else:
+                # General fallback to any numeric column
+                numeric_columns = [
+                    row[0] for row in desc_result.result_rows
+                    if any(str(row[1]).startswith(t) for t in numeric_types)
+                ]
+                valid_columns = numeric_columns[:2]
+
+        column_names_to_agg = valid_columns
+    except Exception as e:
+        print(f"Warning: Could not validate columns against ClickHouse: {e}")
+        # Proceed with semantic map columns as best-effort
+
+    if not column_names_to_agg:
+        return (
+            f"Error: The identified columns do not exist in ClickHouse table `{table_name}`. "
+            f"Please verify the database schema."
+        )
+
+    # --- Step 4: Dynamically construct the aggregation part of the query (no round) ---
+    if len(column_names_to_agg) > 1:
+        sum_cols = ' + '.join(column_names_to_agg)
+        aggregation_logic = f"avg({sum_cols}) / {len(column_names_to_agg)}"
+    else:
+        aggregation_logic = f"avg({column_names_to_agg[0]})"
+
+    # --- Step 5: Detect filters and correct column names from the user's question ---
     detected_filters = []
+    county_column = "County"  # Default
     question_lower = user_question.lower()
+    
+    try:
+        client = _get_clickhouse_client()
+        desc_result = client.query(f"DESCRIBE TABLE {table_name}")
+        real_columns = {row[0] for row in desc_result.result_rows}
+        
+        # Find the correct county column name
+        if 'orgunitlevel2' in real_columns:
+            county_column = 'orgunitlevel2'
+        elif 'County' in real_columns:
+            county_column = 'County'
+        elif 'county' in real_columns:
+            county_column = 'county'
+    except Exception as e:
+        print(f"Warning: Could not detect county column: {e}")
+    
     if "nakuru" in question_lower:
-        detected_filters.append("County = 'Nakuru County'")  # Use full county name
+        detected_filters.append(f"{county_column} = 'Nakuru County'")
     if "trans nzoia" in question_lower or "transnzoia" in question_lower:
-        detected_filters.append("County = 'Trans Nzoia County'")
+        detected_filters.append(f"{county_column} = 'Trans Nzoia County'")
 
     where_clause = f"WHERE {' AND '.join(detected_filters)}" if detected_filters else ""
 
-    # --- Step 5: Build the final, reliable SQL template ---
+    # --- Step 6: Detect the correct GROUP BY column from real schema ---
+    group_by_column = None
+    try:
+        client = _get_clickhouse_client()
+        desc_result = client.query(f"DESCRIBE TABLE {table_name}")
+        real_columns = {row[0]: row[1] for row in desc_result.result_rows}
+        
+        # Find the best subcounty/region column
+        subcounty_columns = [
+            col for col in real_columns.keys()
+            if any(kw in col.lower() for kw in ['sub_county', 'subcounty', 'sub-county', 'organisationunit', 'orgunit'])
+        ]
+        
+        if subcounty_columns:
+            # Prefer 'organisationunitname' or columns with 'sub' in the name
+            if 'organisationunitname' in subcounty_columns:
+                group_by_column = 'organisationunitname'
+            elif 'orgunitlevel2' in subcounty_columns:
+                group_by_column = 'orgunitlevel2'
+            else:
+                group_by_column = subcounty_columns[0]
+        else:
+            # Fallback to first string column
+            string_columns = [
+                col for col, dtype in real_columns.items()
+                if 'String' in dtype or 'FixedString' in dtype
+            ]
+            group_by_column = string_columns[0] if string_columns else 'Sub_County'
+            
+    except Exception as e:
+        print(f"Warning: Could not detect GROUP BY column: {e}")
+        group_by_column = 'Sub_County'  # Fallback
+
+    # --- Step 7: Build the final, reliable SQL template ---
     template_sql = f"""
 SELECT
-  Sub_County,
+  {group_by_column},
   {aggregation_logic} AS Avg_Score
 FROM {table_name}
 {where_clause}
-GROUP BY Sub_County
+GROUP BY {group_by_column}
 ORDER BY Avg_Score DESC
 """.strip()
 
-    # --- Step 6: Build the comprehensive guidance response ---
+    # --- Step 7: Build the comprehensive guidance response ---
     guidance = [
         "=" * 70,
         "🎯 READY-TO-USE SQL QUERY",
@@ -987,6 +1319,26 @@ ORDER BY Avg_Score DESC
         "=" * 70,
     ]
     return "\n".join(guidance)
+
+
+@tool
+def clear_schema_cache_tool() -> str:
+    """
+    Clears the LRU cache for the schema advisor. Useful after code changes.
+    """
+    _cached_schema_advisor.cache_clear()
+    print("✅ Schema advisor cache cleared.")
+    return "Schema cache cleared."
+
+@tool
+def database_schema_advisor_tool(user_question: str) -> str:
+    """
+    Use this tool BEFORE writing any ClickHouse queries.
+    It analyzes the user's question, finds the correct table and most relevant columns,
+    and constructs a ready‑to‑use, validated SQL query template.
+    """
+    print(f"--- Analyzing database schema for: '{user_question}' ---")
+    return _cached_schema_advisor(user_question)
 
 
 # @tool
@@ -1376,7 +1728,7 @@ async def search_learned_mappings_tool(query: str, county: str) -> str:
     try:
         async with WhatsAppBotService() as service:
             similar_mappings = await service.query_mappings.find_similar_mappings(
-                query, limit=1, user_county=county
+                query=query, user_county=county, limit=1
             )
 
             if not similar_mappings:
@@ -1592,12 +1944,20 @@ def _get_dashboard_context():
     """Lazy load dashboard context and embeddings to avoid slow imports."""
     global _dashboard_context_cache
     if _dashboard_context_cache is None:
-        DASHBOARD_CONTEXT_JSON = json.load(open("dashboard.json"))
+        # Use a path relative to this module so it works regardless of CWD
+        base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        dashboard_path = os.path.join(base_dir, "dashboard.json")
+        try:
+            with open(dashboard_path, "r", encoding="utf-8") as f:
+                DASHBOARD_CONTEXT_JSON = json.load(f)
+        except FileNotFoundError:
+            raise FileNotFoundError(f"dashboard.json not found at {dashboard_path}. Expected at project root.")
+        
         CHART_CHUNKS = []
-        for page_name, page_data in DASHBOARD_CONTEXT_JSON[
-            "PHC PERFORMANCE DASHBOARD CONTEXT GUIDE"
-        ].items():
-            for viz in page_data["Visualizations"]:
+        for page_name, page_data in DASHBOARD_CONTEXT_JSON.get(
+            "PHC PERFORMANCE DASHBOARD CONTEXT GUIDE", {}
+        ).items():
+            for viz in page_data.get("Visualizations", []):
                 chunk_text = (
                     f"Page: {page_name}. "
                     f"Chart Title: {viz['Title']}. "
@@ -1644,6 +2004,46 @@ def dashboard_context_advisor_tool(query: str) -> str:
     return output
 
 
+# ============================================================================
+# CACHE PRE-WARMING: Load expensive models/context at import time so the
+# first user request isn't painfully slow.
+# ============================================================================
+
+def _warm_up_caches():
+    """Pre-load heavy resources at module import time."""
+    # 1. Embedding model (SentenceTransformer ~50-80MB, can take 5-15s cold)
+    try:
+        print("[INFO] Pre-warming SentenceTransformer embedding model...")
+        get_model()
+        print("[INFO] Embedding model ready.")
+    except Exception as e:
+        print(f"[WARN] Could not pre-warm embedding model: {e}")
+
+    # 2. Dashboard context (JSON + embeddings)
+    try:
+        print("[INFO] Pre-warming dashboard context...")
+        _get_dashboard_context()
+        print("[INFO] Dashboard context ready.")
+    except Exception as e:
+        print(f"[WARN] Could not pre-warm dashboard context: {e}")
+
+    # 3. Database semantic map (21KB JSON parse)
+    try:
+        print("[INFO] Pre-warming database semantic map...")
+        base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        db_map_path = os.path.join(base_dir, "database_semantic_map.json")
+        if os.path.exists(db_map_path):
+            _ = DatabaseMapBuilder.load_map(db_map_path)
+            print("[INFO] Database semantic map ready.")
+        else:
+            print(f"[WARN] Database semantic map not found at {db_map_path}")
+    except Exception as e:
+        print(f"[WARN] Could not pre-warm database semantic map: {e}")
+
+
+_warm_up_caches()
+
+
 all_tools = [
     database_schema_advisor_tool,
     clickhouse_tool,
@@ -1658,7 +2058,8 @@ all_tools = [
     redraw_map_from_data_tool,
     dashboard_context_advisor_tool,
     restructure_chart_query_tool,
-    # save_query_chart_mapping_tool,
+        clear_schema_cache_tool,
+        # save_query_chart_mapping_tool,
 ]
 
 

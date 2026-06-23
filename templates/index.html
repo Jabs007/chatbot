@@ -1,179 +1,1743 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PHC Chatbot Assistant</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <style>
-      body { font-family: "Inter", sans-serif; }
-      #chat-window::-webkit-scrollbar { width: 6px; }
-      #chat-window::-webkit-scrollbar-track { background: #f1f5f9; }
-      #chat-window::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
-      #chat-window::-webkit-scrollbar-thumb:hover { background: #64748b; }
-      .quick-prompt-btn { transition: transform 160ms ease-out, background-color 200ms ease-out; }
-      .quick-prompt-btn:active { transform: scale(0.97); }
-    </style>
-  </head>
-  <body class="bg-slate-100 flex items-center justify-center min-h-screen">
-    <div class="w-full max-w-2xl h-[90vh] flex flex-col bg-white rounded-2xl shadow-2xl m-4">
-      <header class="p-4 border-b border-slate-200 flex items-center justify-between flex-shrink-0 bg-gradient-to-r from-indigo-600 to-purple-600">
-        <div class="text-white">
-          <h1 class="text-xl font-bold">PHC Data Assistant</h1>
-          <p class="text-sm opacity-90">Your AI-powered UHC data partner</p>
-        </div>
-        <div class="flex items-center gap-3">
-          <div class="flex items-center gap-2">
-            <span class="relative flex h-3 w-3">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
-            </span>
-            <span class="text-white text-xs">Online</span>
-          </div>
-          <div class="flex items-center gap-2 bg-white/20 backdrop-blur-sm px-3 py-2 rounded-lg">
-            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-            <input type="tel" id="whatsapp-number" class="bg-transparent text-white text-sm placeholder-white/70 focus:outline-none w-32" placeholder="+254..." value="+14155238886" />
-          </div>
-        </div>
-      </header>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PHC Intelligence Bot — Health Data Assistant</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏥</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 
-      <main id="chat-window" class="flex-1 p-6 overflow-y-auto space-y-6">
-        <div class="flex items-start gap-3">
-          <div class="bg-indigo-500 text-white p-2 rounded-full flex-shrink-0 h-10 w-10 flex items-center justify-center">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-            </svg>
-          </div>
-          <div class="bg-slate-200 rounded-lg p-3 max-w-lg">
-            <p class="text-sm text-slate-800 mb-3">Hello! I am your PHC Data Assistant. How can I help you with UHC data today?</p>
-            <div class="flex flex-wrap gap-2">
-              <button onclick="sendQuickPrompt('What is the PHC performance score for Nakuru?')" class="quick-prompt-btn px-3 py-1.5 bg-indigo-100 text-indigo-700 rounded-full text-xs hover:bg-indigo-200 flex items-center gap-1.5 font-medium">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
-                PHC Performance Score
-              </button>
-              <button onclick="sendQuickPrompt('Show me ANC coverage by subcounty')" class="quick-prompt-btn px-3 py-1.5 bg-indigo-100 text-indigo-700 rounded-full text-xs hover:bg-indigo-200 flex items-center gap-1.5 font-medium">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
-                ANC Coverage
-              </button>
-              <button onclick="sendQuickPrompt('List all facilities in Gilgil')" class="quick-prompt-btn px-3 py-1.5 bg-indigo-100 text-indigo-700 rounded-full text-xs hover:bg-indigo-200 flex items-center gap-1.5 font-medium">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-                Facilities
-              </button>
-              <button onclick="sendQuickPrompt('Set alert for low performance')" class="quick-prompt-btn px-3 py-1.5 bg-indigo-100 text-indigo-700 rounded-full text-xs hover:bg-indigo-200 flex items-center gap-1.5 font-medium">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
-                Set Alert
-              </button>
-            </div>
-          </div>
-        </div>
-      </main>
+  <style>
+    /* ═══════════════════════════════════════════════
+       TOKENS — Clinical Intelligence palette
+       Primary: Forest green (Kenya health sector)
+       Surface: Warm white / light stone
+       Accent: Amber (data highlight)
+       Data: IBM Plex Mono for all numbers
+    ═══════════════════════════════════════════════ */
+    :root {
+      --green-900: #0a2218;
+      --green-800: #113626;
+      --green-700: #1a5236;
+      --green-600: #1f6b44;
+      --green-500: #257a4e;
+      --green-400: #2d9e66;
+      --green-300: #4cc487;
+      --green-100: #e8f5ee;
+      --green-50:  #f4fbf7;
 
-      <footer class="p-4 border-t border-slate-200 bg-white">
-        <form id="chat-form" class="flex items-center gap-3">
-          <input type="text" id="message-input" class="flex-1 px-4 py-3 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition text-sm" placeholder="Ask about PHC performance, ANC coverage, or facilities..." autocomplete="off" />
-          <button type="submit" class="bg-indigo-600 text-white font-semibold px-6 py-3 rounded-xl hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-150 ease-in-out disabled:bg-indigo-300 disabled:cursor-not-allowed flex items-center gap-2 active:scale-95">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"/></svg>
-            Send
-          </button>
-        </form>
-        <div id="error-message" class="text-red-600 text-sm mt-2 text-center"></div>
-        <div class="text-xs text-slate-400 text-center mt-2">Powered by <span class="font-semibold">NVIDIA Qwen AI</span> - Connected to PostgreSQL + ClickHouse</div>
-      </footer>
+      --amber-600: #b45309;
+      --amber-500: #d97706;
+      --amber-400: #f59e0b;
+      --amber-100: #fef3c7;
+      --amber-50:  #fffbeb;
+
+      --stone-900: #1c1917;
+      --stone-700: #44403c;
+      --stone-500: #78716c;
+      --stone-300: #d6d3d1;
+      --stone-100: #f5f5f4;
+      --stone-50:  #fafaf9;
+
+      --red-400: #f87171;
+      --red-100: #fee2e2;
+
+      --white: #ffffff;
+
+      /* Semantic */
+      --bg:            var(--stone-50);
+      --sidebar-bg:    var(--green-900);
+      --sidebar-text:  #b6d8c5;
+      --sidebar-muted: #6a9a7f;
+      --surface:       var(--white);
+      --border:        #e5e7eb;
+      --border-dark:   #d1d5db;
+      --text-primary:  var(--stone-900);
+      --text-secondary:var(--stone-500);
+      --text-muted:    #9ca3af;
+      --accent:        var(--green-600);
+      --accent-hover:  var(--green-700);
+--data-accent:   var(--amber-500);
+
+      --font-heading: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-body:    'Inter', system-ui, sans-serif;
+
+      --sidebar-w: 280px;
+      --header-h:  68px;
+      --pulse-h:   52px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── LAYOUT ──────────────────────────────────── */
+    .app {
+      display: grid;
+      grid-template-columns: var(--sidebar-w) 1fr;
+      grid-template-rows: var(--pulse-h) var(--header-h) 1fr auto;
+      grid-template-areas:
+        "pulse    pulse"
+        "sidebar  header"
+        "sidebar  chat"
+        "sidebar  input";
+      height: 100vh;
+    }
+
+    /* ─── PULSE STRIP (signature element) ─────────── */
+    /*
+      The single unique element: a real-time health metrics strip
+      spanning full width at the top. Tells you instantly this is
+      a health data platform, not a generic chat app.
+    */
+    .pulse-strip {
+      grid-area: pulse;
+      background: var(--green-800);
+      display: flex;
+      align-items: center;
+      gap: 0;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .pulse-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 20px;
+      white-space: nowrap;
+      border-right: 1px solid rgba(255,255,255,0.08);
+      height: 100%;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--pulse-dot);
+      border-radius: 50%;
+      flex-shrink: 0;
+      animation: livePulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(76,196,135,0.5); }
+      50% { opacity: 0.6; box-shadow: 0 0 0 5px rgba(76,196,135,0); }
+    }
+
+    .pulse-label span {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 500;
+      color: #7dbf99;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .pulse-metrics {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .pulse-metric {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      padding: 0 24px;
+      border-right: 1px solid rgba(255,255,255,0.06);
+      flex-shrink: 0;
+    }
+
+    .pulse-metric-value {
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: -0.02em;
+    }
+
+    .pulse-metric-label {
+      font-size: 11px;
+      color: var(--sidebar-muted);
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      font-family: var(--font-body);
+    }
+
+    .pulse-metric-delta {
+      font-family: var(--font-body);
+      font-size: 10.5px;
+      font-weight: 500;
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+
+    .delta-up   { color: var(--green-300); background: rgba(76,196,135,0.12); }
+    .delta-down { color: var(--red-400);   background: rgba(248,113,113,0.12); }
+
+    .pulse-county-tag {
+      margin-left: auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .county-badge {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 3px;
+      letter-spacing: 0.04em;
+    }
+
+    .county-badge.nakuru    { background: rgba(37,122,78,0.35); color: #7dbf99; }
+    .county-badge.transnzoia { background: rgba(245,158,11,0.2); color: #fbbf24; }
+
+    /* ─── SIDEBAR ─────────────────────────────────── */
+    .sidebar {
+      grid-area: sidebar;
+      background: var(--green-900);
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid rgba(255,255,255,0.06);
+      overflow: hidden;
+    }
+
+    .sidebar-brand {
+      padding: 20px 20px 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 4px;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--green-600);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--white);
+      stroke-width: 1.8;
+    }
+
+    .brand-name {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      line-height: 1;
+      font-family: var(--font-heading);
+    }
+
+    .brand-tagline {
+      font-size: 11.5px;
+      color: var(--sidebar-muted);
+      font-weight: 400;
+      margin-top: 2px;
+      padding-left: 47px;
+      font-family: var(--font-body);
+    }
+
+    /* Sidebar nav sections */
+    .sidebar-section {
+      padding: 16px 20px 8px;
+    }
+
+    .sidebar-section-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--sidebar-muted);
+      margin-bottom: 8px;
+      font-family: var(--font-heading);
+    }
+
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 140ms ease;
+      margin-bottom: 2px;
+    }
+
+    .sidebar-item:hover { background: rgba(255,255,255,0.05); }
+    .sidebar-item.active { background: rgba(45,158,102,0.18); }
+
+    .sidebar-item-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sidebar-item-icon svg {
+      width: 14px;
+      height: 14px;
+      stroke-width: 1.8;
+    }
+
+    .icon-green  { background: rgba(45,158,102,0.2);  color: var(--green-300); }
+    .icon-amber  { background: rgba(245,158,11,0.15); color: #fbbf24; }
+    .icon-blue   { background: rgba(59,130,246,0.15); color: #93c5fd; }
+    .icon-purple { background: rgba(139,92,246,0.15); color: #c4b5fd; }
+
+    .sidebar-item-text { flex: 1; min-width: 0; }
+
+    .sidebar-item-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--sidebar-text);
+      line-height: 1.3;
+      font-family: var(--font-body);
+    }
+
+    .sidebar-item-sub {
+      font-size: 11px;
+      color: var(--sidebar-muted);
+      margin-top: 1px;
+      font-family: var(--font-body);
+    }
+
+    .sidebar-item-badge {
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 3px;
+      background: rgba(45,158,102,0.2);
+      color: var(--green-300);
+    }
+
+    /* Recent queries */
+    .recent-queries {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0 20px 12px;
+    }
+
+    .recent-queries::-webkit-scrollbar { width: 4px; }
+    .recent-queries::-webkit-scrollbar-track { background: transparent; }
+    .recent-queries::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 2px; }
+
+    .recent-query-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 140ms ease;
+      margin-bottom: 2px;
+    }
+
+    .recent-query-item:hover { background: rgba(255,255,255,0.04); }
+
+    .recent-query-dot {
+      width: 5px;
+      height: 5px;
+      background: var(--sidebar-muted);
+      border-radius: 50%;
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    .recent-query-text {
+      font-size: 12px;
+      color: var(--sidebar-muted);
+      line-height: 1.45;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    /* Sidebar footer */
+    .sidebar-footer {
+      padding: 12px 20px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .whatsapp-field {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 11px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius-sm);
+    }
+
+    .whatsapp-field svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+    .whatsapp-number-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-family: var(--font-body);
+      font-size: 12px;
+      color: var(--sidebar-text);
+      min-width: 0;
+    }
+
+    .whatsapp-number-input::placeholder { color: var(--sidebar-muted); }
+
+    .live-dot {
+      width: 6px; height: 6px;
+      background: var(--green-300);
+      border-radius: 50%;
+      animation: livePulse 2.2s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    .sidebar-footer-label {
+      font-size: 11px;
+      color: var(--sidebar-muted);
+      margin-bottom: 6px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      font-family: var(--font-heading);
+    }
+
+    /* ─── MAIN HEADER ─────────────────────────────── */
+    .main-header {
+      grid-area: header;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+    }
+
+    .header-context {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-context-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .context-chip {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      background: var(--green-50);
+      border: 1px solid rgba(37,122,78,0.2);
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--green-700);
+    }
+
+    .context-chip svg { width: 12px; height: 12px; }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+
+    .header-action-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      background: var(--surface);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 130ms ease;
+      font-family: var(--font-body);
+    }
+
+    .header-action-btn svg { width: 14px; height: 14px; }
+
+    .header-action-btn:hover {
+      background: var(--stone-100);
+      color: var(--text-primary);
+      border-color: var(--stone-300);
+    }
+
+    .header-action-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--white);
+    }
+
+    .header-action-btn.primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    /* ─── CHAT AREA ───────────────────────────────── */
+    .chat-area {
+      grid-area: chat;
+      overflow-y: auto;
+      padding: 28px 28px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      background: var(--bg);
+    }
+
+    .chat-area::-webkit-scrollbar { width: 5px; }
+    .chat-area::-webkit-scrollbar-track { background: transparent; }
+    .chat-area::-webkit-scrollbar-thumb { background: var(--stone-300); border-radius: 3px; }
+
+    /* ─── MESSAGES ────────────────────────────────── */
+    .message-row {
+      display: flex;
+      gap: 12px;
+      animation: msgIn 240ms ease both;
+    }
+
+    @keyframes msgIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .message-row.user { flex-direction: row-reverse; }
+
+    .msg-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .msg-avatar svg { width: 17px; height: 17px; stroke-width: 1.8; }
+
+    .msg-avatar.bot  { background: var(--green-700); color: var(--white); }
+    .msg-avatar.user { background: var(--stone-100); color: var(--stone-700); border: 1px solid var(--border); }
+
+    .msg-body { max-width: 68%; display: flex; flex-direction: column; gap: 4px; }
+    .message-row.user .msg-body { align-items: flex-end; }
+
+    .msg-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 2px;
+    }
+
+    .msg-meta-name {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+    }
+
+    .msg-meta-time {
+      font-family: var(--font-body);
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .msg-bubble {
+      padding: 14px 18px;
+      border-radius: var(--radius-lg);
+      font-size: 14px;
+      line-height: 1.65;
+      font-family: var(--font-body);
+    }
+
+    .msg-bubble.bot {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-top-left-radius: var(--radius-sm);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .msg-bubble.user {
+      background: var(--green-700);
+      color: var(--white);
+      border-top-right-radius: var(--radius-sm);
+    }
+
+    /* Message content typography */
+    .msg-bubble p { margin: 10px 0; }
+    .msg-bubble p:first-child { margin-top: 0; }
+    .msg-bubble p:last-child { margin-bottom: 0; }
+
+    .msg-bubble strong { font-weight: 600; color: var(--green-700); }
+    .msg-bubble.user strong { color: var(--green-100); }
+
+    .msg-bubble ul, .msg-bubble ol {
+      padding-left: 18px;
+      margin: 10px 0;
+    }
+
+    .msg-bubble li { margin: 6px 0; line-height: 1.6; }
+
+    /* Data callout inside bot message */
+    .data-callout {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 10px 14px;
+      background: var(--amber-50);
+      border: 1px solid rgba(217,119,6,0.2);
+      border-left: 3px solid var(--amber-500);
+      border-radius: var(--radius-sm);
+      margin: 12px 0;
+    }
+
+    .data-callout-value {
+      font-family: var(--font-body);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--amber-600);
+      line-height: 1;
+    }
+
+    .data-callout-label {
+      font-size: 13px;
+      color: var(--stone-700);
+      font-family: var(--font-body);
+    }
+
+    /* Inline data table */
+    .data-table-wrap {
+      margin: 12px 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+
+    .data-table thead tr {
+      background: linear-gradient(135deg, var(--green-800) 0%, var(--green-700) 100%);
+    }
+
+    .data-table th {
+      padding: 14px 16px;
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      border-right: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .data-table th:last-child { border-right: none; }
+
+    .data-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-primary);
+      font-size: 13.5px;
+      font-family: var(--font-body);
+      vertical-align: middle;
+    }
+
+    .data-table tbody tr {
+      transition: all 0.15s ease;
+    }
+
+    .data-table tbody tr:last-child td { border-bottom: none; }
+
+    .data-table tbody tr:hover { 
+      background: var(--green-50);
+      transform: translateX(2px);
+    }
+
+    .data-table tbody tr:nth-child(odd) { background: rgba(255,255,255,0.4); }
+    .data-table tbody tr:nth-child(even) { background: rgba(255,255,255,0.8); }
+
+    .data-table .num {
+      font-family: var(--font-body);
+      font-weight: 600;
+      color: var(--green-700);
+      text-align: right;
+    }
+
+    /* Performance level badges */
+    .data-table .performance-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .performance-badge.excellent { background: rgba(34,197,94,0.15); color: rgb(21,128,61); }
+    .performance-badge.very-good { background: rgba(59,130,246,0.15); color: rgb(29,78,216); }
+    .performance-badge.good { background: rgba(139,92,246,0.15); color: rgb(107,33,168); }
+    .performance-badge.average { background: rgba(251,191,36,0.15); color: rgb(180,83,9); }
+    .performance-badge.below-average { background: rgba(249,115,22,0.15); color: rgb(194,65,12); }
+    .performance-badge.poor { background: rgba(239,68,68,0.15); color: rgb(185,28,28); }
+    .performance-badge.very-poor { background: rgba(220,38,38,0.2); color: rgb(153,27,27); }
+    .performance-badge.critical { background: rgba(127,29,29,0.25); color: rgb(127,29,29); font-weight: 700; }
+
+    /* Gap indicators */
+    .data-table .gap-positive { color: rgb(21,128,61); font-weight: 600; }
+    .data-table .gap-negative { color: rgb(185,28,28); font-weight: 600; }
+    .data-table .gap-neutral { color: var(--stone-500); font-weight: 500; }
+
+    /* Rank column */
+    .data-table .rank-cell {
+      font-weight: 700;
+      color: var(--green-700);
+      text-align: center;
+      background: rgba(34,197,94,0.05);
+    }
+
+    /* Progress bar for percentages */
+    .pct-bar-wrap { display: flex; align-items: center; gap: 8px; }
+
+    .pct-bar {
+      flex: 1;
+      height: 4px;
+      background: var(--stone-100);
+      border-radius: 2px;
+      overflow: hidden;
+      min-width: 60px;
+    }
+
+    .pct-bar-fill {
+      height: 100%;
+      border-radius: 2px;
+      background: var(--green-400);
+      transition: width 600ms ease;
+    }
+
+    .pct-bar-fill.low  { background: var(--red-400); }
+    .pct-bar-fill.mid  { background: var(--amber-400); }
+    .pct-bar-fill.high { background: var(--green-400); }
+
+    /* Source tag */
+    .source-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-body);
+      font-size: 10.5px;
+      color: var(--text-muted);
+      padding: 3px 8px;
+      background: var(--stone-100);
+      border-radius: 3px;
+      margin-top: 10px;
+    }
+
+    .source-tag svg { width: 10px; height: 10px; }
+
+    /* PDF and chart attachments */
+    .attachment-pdf {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      background: #fff5f5;
+      border: 1px solid rgba(239,68,68,0.2);
+      border-radius: var(--radius-sm);
+      color: #dc2626;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      margin-top: 10px;
+      transition: background 130ms ease;
+    }
+
+    .attachment-pdf:hover { background: #fee2e2; }
+    .attachment-pdf svg { width: 14px; height: 14px; }
+
+    /* ─── LOADING ─────────────────────────────────── */
+    .typing-indicator {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 14px 18px;
+    }
+
+    .typing-dot {
+      width: 7px; height: 7px;
+      background: var(--stone-300);
+      border-radius: 50%;
+      animation: typingBounce 1.3s ease-in-out infinite;
+    }
+
+    .typing-dot:nth-child(2) { animation-delay: 0.15s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes typingBounce {
+      0%, 60%, 100% { transform: translateY(0); background: var(--stone-300); }
+      30% { transform: translateY(-6px); background: var(--green-400); }
+    }
+
+    /* ─── QUICK PROMPTS ───────────────────────────── */
+    .quick-prompts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .qp-card {
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all 140ms ease;
+      text-align: left;
+    }
+
+    .qp-card:hover {
+      border-color: var(--green-400);
+      box-shadow: 0 0 0 3px rgba(45,158,102,0.08);
+      background: var(--green-50);
+    }
+
+    .qp-card-icon {
+      width: 26px; height: 26px;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+
+    .qp-card-icon svg { width: 13px; height: 13px; }
+
+    .qp-card-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.3;
+      margin-bottom: 3px;
+      font-family: var(--font-heading);
+    }
+
+    .qp-card-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.4;
+      font-family: var(--font-body);
+    }
+
+    /* ─── INPUT AREA ──────────────────────────────── */
+    .input-area {
+      grid-area: input;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 16px 28px 20px;
+    }
+
+    .input-form {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .input-wrap {
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      background: var(--bg);
+      border: 1.5px solid var(--border-dark);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      gap: 8px;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .input-wrap:focus-within {
+      border-color: var(--green-400);
+      box-shadow: 0 0 0 3px rgba(45,158,102,0.1);
+    }
+
+    .msg-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--text-primary);
+      resize: none;
+      min-height: 22px;
+      max-height: 120px;
+      line-height: 1.55;
+    }
+
+    .msg-input::placeholder { color: var(--text-muted); }
+
+    .input-icon-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 2px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      transition: color 130ms ease;
+      flex-shrink: 0;
+    }
+
+    .input-icon-btn:hover { color: var(--text-secondary); }
+    .input-icon-btn svg { width: 16px; height: 16px; }
+
+    .send-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 11px 20px;
+      background: var(--accent);
+      border: none;
+      border-radius: var(--radius);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 140ms ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .send-btn svg { width: 15px; height: 15px; }
+    .send-btn:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(31,107,68,0.3); }
+    .send-btn:active { transform: translateY(0); }
+    .send-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+
+    .input-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      padding: 0 2px;
+    }
+
+    .input-footer-left {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-body);
+    }
+
+    .input-footer-left kbd {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 5px;
+      background: var(--stone-100);
+      border: 1px solid var(--border-dark);
+      border-radius: 3px;
+      font-family: var(--font-body);
+      font-size: 10px;
+      color: var(--text-secondary);
+    }
+
+    .powered-by {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: var(--font-body);
+    }
+
+    .powered-by a {
+      color: var(--green-600);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .powered-by a:hover { text-decoration: underline; }
+
+    /* ─── EMPTY STATE ─────────────────────────────── */
+    .empty-state {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .empty-state-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--green-100);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .empty-state-icon svg { width: 28px; height: 28px; stroke: var(--green-600); stroke-width: 1.5; }
+
+    .empty-state h2 {
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.025em;
+      margin-bottom: 8px;
+      font-family: var(--font-heading);
+    }
+
+    .empty-state p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      max-width: 400px;
+      margin-bottom: 28px;
+      font-family: var(--font-body);
+    }
+
+    /* ─── RESPONSIVE ──────────────────────────────── */
+    @media (max-width: 768px) {
+      .app {
+        grid-template-columns: 1fr;
+        grid-template-rows: var(--pulse-h) var(--header-h) 1fr auto;
+        grid-template-areas:
+          "pulse"
+          "header"
+          "chat"
+          "input";
+      }
+      .sidebar { display: none; }
+      .pulse-metrics { display: none; }
+      .chat-area { padding: 16px 16px 8px; }
+      .input-area { padding: 12px 16px 16px; }
+      .main-header { padding: 0 16px; }
+      .msg-body { max-width: 85%; }
+      .quick-prompts-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ═══ PULSE STRIP ═════════════════════════════════════════ -->
+  <div class="pulse-strip">
+    <div class="pulse-label">
+      <div class="pulse-dot"></div>
+      <span>Live Data</span>
+    </div>
+    <div class="pulse-metrics">
+      <div class="pulse-metric">
+        <span class="pulse-metric-value" id="anc-value">--</span>
+        <span class="pulse-metric-label">ANC Coverage · Nakuru</span>
+        <span class="pulse-metric-delta delta-up" id="anc-delta">↑ 2.1</span>
+      </div>
+      <div class="pulse-metric">
+        <span class="pulse-metric-value" id="imm-value">--</span>
+        <span class="pulse-metric-label">Immunisation · Nakuru</span>
+        <span class="pulse-metric-delta delta-up" id="imm-delta">↑ 0.8</span>
+      </div>
+      <div class="pulse-metric">
+        <span class="pulse-metric-value" id="anc-transnzoia-value">--</span>
+        <span class="pulse-metric-label">ANC Coverage · Trans Nzoia</span>
+        <span class="pulse-metric-delta delta-down" id="anc-transnzoia-delta">↓ 1.4</span>
+      </div>
+      <div class="pulse-metric">
+        <span class="pulse-metric-value" id="skilled-value">--</span>
+        <span class="pulse-metric-label">Skilled Birth · Nakuru</span>
+        <span class="pulse-metric-delta delta-up" id="skilled-delta">↑ 0.3</span>
+      </div>
+      <div class="pulse-metric">
+        <span class="pulse-metric-value" id="facilities-value">--</span>
+        <span class="pulse-metric-label">Facilities Active</span>
+        <span class="pulse-metric-delta delta-up" id="facilities-delta">↑ 3</span>
+      </div>
+    </div>
+    <div class="pulse-county-tag">
+      <span class="county-badge nakuru">Nakuru</span>
+      <span class="county-badge transnzoia">Trans Nzoia</span>
+    </div>
+  </div>
+
+  <!-- ═══ SIDEBAR ═════════════════════════════════════════════ -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-mark">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/>
+          </svg>
+        </div>
+        <span class="brand-name">PHC Intelligence Bot</span>
+      </div>
+      <div class="brand-tagline">Real-time Health Analytics</div>
     </div>
 
-    <script>
-      const chatForm = document.getElementById("chat-form");
-      const messageInput = document.getElementById("message-input");
-      const chatWindow = document.getElementById("chat-window");
-      const whatsappNumberInput = document.getElementById("whatsapp-number");
-      const errorMessageDiv = document.getElementById("error-message");
-      const sendButton = chatForm.querySelector('button[type="submit"]');
+    <!-- Data Sources -->
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Data Sources</div>
 
-      function sendQuickPrompt(prompt) {
-        messageInput.value = prompt;
-        chatForm.dispatchEvent(new Event('submit'));
+      <div class="sidebar-item active" onclick="sendQuick('Show me all PHC performance data for Nakuru')">
+        <div class="sidebar-item-icon icon-green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        </div>
+        <div class="sidebar-item-text">
+          <div class="sidebar-item-name">Nakuru PHC Dashboard</div>
+          <div class="sidebar-item-sub">Performance scores, trends</div>
+        </div>
+        <span class="sidebar-item-badge">ID 22</span>
+      </div>
+
+      <div class="sidebar-item" onclick="sendQuick('Show me Trans Nzoia equipment and staffing data')">
+        <div class="sidebar-item-icon icon-amber">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+        </div>
+        <div class="sidebar-item-text">
+          <div class="sidebar-item-name">Trans Nzoia Dashboard</div>
+          <div class="sidebar-item-sub">Equipment, staffing, finance</div>
+        </div>
+        <span class="sidebar-item-badge">ID 21</span>
+      </div>
+
+      <div class="sidebar-item" onclick="sendQuick('Query the ClickHouse PHC indicators database directly')">
+        <div class="sidebar-item-icon icon-blue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+        </div>
+        <div class="sidebar-item-text">
+          <div class="sidebar-item-name">ClickHouse Analytics</div>
+          <div class="sidebar-item-sub">Raw health indicator tables</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Quick Actions</div>
+
+      <div class="sidebar-item" onclick="sendQuick('What is the ANC 1 coverage for Nakuru by subcounty this month?')">
+        <div class="sidebar-item-icon icon-green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+        </div>
+        <div class="sidebar-item-text">
+          <div class="sidebar-item-name">ANC Coverage</div>
+          <div class="sidebar-item-sub">Antenatal care rates</div>
+        </div>
+      </div>
+
+      <div class="sidebar-item" onclick="sendQuick('Show me immunisation rates by subcounty for both counties')">
+        <div class="sidebar-item-icon icon-purple">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        </div>
+        <div class="sidebar-item-text">
+          <div class="sidebar-item-name">Immunisation</div>
+          <div class="sidebar-item-sub">Vaccination coverage</div>
+        </div>
+      </div>
+
+      <div class="sidebar-item" onclick="sendQuick('Alert me when PHC performance drops below 60% in any subcounty')">
+        <div class="sidebar-item-icon icon-amber">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+        </div>
+        <div class="sidebar-item-text">
+          <div class="sidebar-item-name">Set Alert</div>
+          <div class="sidebar-item-sub">Threshold notifications</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Queries -->
+    <div class="sidebar-section" style="padding-bottom:4px;">
+      <div class="sidebar-section-label">Recent Queries</div>
+    </div>
+    <div class="recent-queries" id="recent-queries">
+      <div class="recent-query-item"><div class="recent-query-dot"></div><div class="recent-query-text">What is the PHC performance score for Nakuru?</div></div>
+      <div class="recent-query-item"><div class="recent-query-dot"></div><div class="recent-query-text">Show equipment availability by subcounty in Trans Nzoia</div></div>
+      <div class="recent-query-item"><div class="recent-query-dot"></div><div class="recent-query-text">ANC 1 coverage trend for 2024</div></div>
+      <div class="recent-query-item"><div class="recent-query-dot"></div><div class="recent-query-text">List all facilities in Gilgil subcounty</div></div>
+    </div>
+
+    <!-- Footer: WhatsApp number -->
+    <div class="sidebar-footer">
+      <div class="sidebar-footer-label">WhatsApp</div>
+      <div class="whatsapp-field">
+        <svg viewBox="0 0 24 24" fill="currentColor" style="color:#25d366; flex-shrink:0; width:14px; height:14px;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <input type="tel" class="whatsapp-number-input" id="whatsapp-number" placeholder="+254 7XX XXX XXX" value="+14155238886" />
+        <div class="live-dot"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ═══ MAIN HEADER ══════════════════════════════════════════ -->
+  <header class="main-header">
+    <div class="header-context">
+      <span class="header-context-label">Active Session</span>
+      <div class="context-chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:12px;height:12px;stroke-width:2;"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        Nakuru County
+      </div>
+      <div class="context-chip" style="background:var(--amber-50); border-color:rgba(217,119,6,0.2); color:var(--amber-600);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:12px;height:12px;stroke-width:2;"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        Trans Nzoia County
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="header-action-btn" onclick="clearChat()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="stroke-width:1.8;"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+        Clear
+      </button>
+      <button class="header-action-btn" onclick="exportChat()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="stroke-width:1.8;"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+        Export
+      </button>
+      <a href="https://dashboard.statsspeak.co.ke" target="_blank" class="header-action-btn primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="stroke-width:1.8;"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        Dashboard
+      </a>
+    </div>
+  </header>
+
+  <!-- ═══ CHAT AREA ════════════════════════════════════════════ -->
+  <main class="chat-area" id="chat-area">
+
+    <!-- Welcome / empty state with quick prompts -->
+    <div class="empty-state" id="empty-state">
+      <div class="empty-state-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/>
+        </svg>
+      </div>
+      <h2>What data do you need?</h2>
+      <p>Ask about ANC coverage, immunisation rates, facility performance, staffing levels, or equipment availability across Nakuru and Trans Nzoia counties.</p>
+      <div class="quick-prompts-grid">
+        <button class="qp-card" onclick="sendQuick('What is the PHC performance score for Nakuru by subcounty?')">
+          <div class="qp-card-icon icon-green" style="background:var(--green-100); color:var(--green-700);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          </div>
+          <div class="qp-card-title">PHC Performance Scores</div>
+          <div class="qp-card-sub">Nakuru subcounty breakdown</div>
+        </button>
+        <button class="qp-card" onclick="sendQuick('Show me equipment availability by subcounty in Trans Nzoia')">
+          <div class="qp-card-icon" style="background:var(--amber-50); color:var(--amber-600);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+          </div>
+          <div class="qp-card-title">Equipment Availability</div>
+          <div class="qp-card-sub">Trans Nzoia county facilities</div>
+        </button>
+        <button class="qp-card" onclick="sendQuick('What is the ANC 1 coverage for both counties this month?')">
+          <div class="qp-card-icon" style="background:#fdf2f8; color:#be185d;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+          </div>
+          <div class="qp-card-title">ANC 1 Coverage</div>
+          <div class="qp-card-sub">Antenatal care across both counties</div>
+        </button>
+        <button class="qp-card" onclick="sendQuick('Which subcounty has the highest immunisation rate?')">
+          <div class="qp-card-icon" style="background:#f0fdf4; color:#15803d;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <div class="qp-card-title">Top Immunisation Rate</div>
+          <div class="qp-card-sub">Ranked subcounty comparison</div>
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ═══ INPUT AREA ═══════════════════════════════════════════ -->
+  <footer class="input-area">
+    <form class="input-form" id="chat-form">
+      <div class="input-wrap">
+        <textarea
+          id="msg-input"
+          class="msg-input"
+          placeholder="Ask about PHC performance, ANC rates, equipment, or facilities..."
+          rows="1"
+          autocomplete="off"
+        ></textarea>
+        <button type="button" class="input-icon-btn" title="Voice input (coming soon)" onclick="alert('Voice queries coming in a future update.')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
+        </button>
+      </div>
+      <button type="submit" class="send-btn" id="send-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="stroke-width:2;"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+        Send
+      </button>
+    </form>
+    <div class="input-footer">
+      <div class="input-footer-left">
+        Press <kbd>Enter</kbd> to send &nbsp;·&nbsp; <kbd>Shift+Enter</kbd> for new line
+      </div>
+      <div class="powered-by">
+        Powered by <a href="https://dashboard.statsspeak.co.ke" target="_blank">StatsSpeak</a> · NVIDIA Kimi K2.6
+      </div>
+    </div>
+    <div id="error-div" style="font-size:12px; color:#dc2626; margin-top:6px; display:none;"></div>
+  </footer>
+
+</div>
+
+<script>
+  // ── DOM refs ──────────────────────────────────────────────
+  const chatArea   = document.getElementById('chat-area');
+  const emptyState = document.getElementById('empty-state');
+  const msgInput   = document.getElementById('msg-input');
+  const sendBtn    = document.getElementById('send-btn');
+  const chatForm   = document.getElementById('chat-form');
+  const errorDiv   = document.getElementById('error-div');
+  const waInput    = document.getElementById('whatsapp-number');
+  const recentEl   = document.getElementById('recent-queries');
+
+  let messageCount = 0;
+
+  // ── Fetch real-time metrics from backend ─────────────────────────────────
+  async function fetchRealTimeMetrics() {
+    try {
+      const res = await fetch('/api/metrics');
+      if (!res.ok) {
+        console.error('Metrics API returned status:', res.status);
+        throw new Error('Failed to fetch metrics: ' + res.status);
       }
-
-      function addMessage(text, sender) {
-        let chartUrl = null, pdfUrl = null, tableData = null;
-        if (typeof text === 'string') {
-          const chartMatch = text.match(/\[CHART:(.*?)\]/i);
-          const pdfMatch = text.match(/\[PDF:(.*?)\]/i);
-          const tableMatch = text.match(/\[TABLE:([\s\S]*?)\]/i);
-          if (chartMatch) { chartUrl = chartMatch[1]; text = text.replace(chartMatch[0], '').trim(); }
-          if (pdfMatch) { pdfUrl = pdfMatch[1]; text = text.replace(pdfMatch[0], '').trim(); }
-          if (tableMatch) { try { tableData = JSON.parse(tableMatch[1]); text = text.replace(tableMatch[0], '').trim(); } catch (e) { console.error('Failed to parse table data:', e); } }
+      const metrics = await res.json();
+      console.log('Metrics received:', metrics);
+      
+      if (metrics.status === 'success' || metrics.status === 'partial') {
+        // Update ANC Coverage for Nakuru
+        if (metrics.anc_coverage_nakuru !== null && metrics.anc_coverage_nakuru !== undefined) {
+          document.getElementById('anc-value').textContent = metrics.anc_coverage_nakuru + '%';
         }
-        if (text === undefined || text === null) text = "No response received.";
-        if (typeof text !== "string") text = String(text);
+        // Update Immunisation Coverage for Nakuru
+        if (metrics.immunization_coverage_nakuru !== null && metrics.immunization_coverage_nakuru !== undefined) {
+          document.getElementById('imm-value').textContent = metrics.immunization_coverage_nakuru + '%';
+        }
+        // Update ANC Coverage for Trans Nzoia
+        if (metrics.anc_coverage_transnzoia !== null && metrics.anc_coverage_transnzoia !== undefined) {
+          document.getElementById('anc-transnzoia-value').textContent = metrics.anc_coverage_transnzoia + '%';
+        }
+        // Update Skilled Delivery for Nakuru
+        if (metrics.skilled_delivery && metrics.skilled_delivery.nakuru !== null && metrics.skilled_delivery.nakuru !== undefined) {
+          document.getElementById('skilled-value').textContent = metrics.skilled_delivery.nakuru + '%';
+        }
+        // Update Facilities Active
+        if (metrics.facilities_active !== null && metrics.facilities_active !== undefined) {
+          document.getElementById('facilities-value').textContent = metrics.facilities_active;
+        }
+      } else {
+        console.warn('Metrics API returned unexpected format:', metrics);
+      }
+    } catch (err) {
+      console.error('Error fetching real-time metrics:', err.message);
+      // Show error state in pulse strip
+      document.getElementById('anc-value').textContent = 'Error';
+      document.getElementById('imm-value').textContent = 'Error';
+    }
+  }
 
-        const messageElement = document.createElement("div");
-        messageElement.classList.add("flex", "items-start", "gap-3");
+  // Fetch metrics on page load and every 30 seconds
+  fetchRealTimeMetrics();
+  setInterval(fetchRealTimeMetrics, 30000);
 
-        if (sender === "user") {
-          messageElement.classList.add("justify-end");
-          messageElement.innerHTML = '<div class="bg-indigo-600 text-white rounded-lg p-3 max-w-lg"><p class="text-sm">' + text + '</p></div>';
-        } else {
-          const botIcon = '<div class="bg-indigo-500 text-white p-2 rounded-full flex-shrink-0 h-10 w-10 flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg></div>';
-          if (sender === "loading") {
-            messageElement.id = "loading-indicator";
-            messageElement.innerHTML = botIcon + '<div class="bg-slate-200 rounded-lg p-3 max-w-lg"><p class="text-sm text-slate-500 animate-pulse">Thinking...</p></div>';
-          } else {
-            let contentHtml = '';
-            if (text) contentHtml += '<p class="text-sm text-slate-800 mb-3">' + text.replace(/\n/g, "<br>") + '</p>';
-            if (tableData && Array.isArray(tableData) && tableData.length > 0) {
-              contentHtml += '<div class="overflow-x-auto max-h-64"><table class="min-w-full text-xs"><thead class="bg-slate-100">';
-              const headers = Object.keys(tableData[0]);
-              contentHtml += headers.map(h => '<th class="px-2 py-1 text-left font-semibold">' + h + '</th>').join('');
-              contentHtml += '</thead><tbody>';
-              tableData.forEach(row => { contentHtml += '<tr class="border-t">'; headers.forEach(h => contentHtml += '<td class="px-2 py-1">' + (row[h] || '') + '</td>'); contentHtml += '</tr>'; });
-              contentHtml += '</tbody></table></div>';
-            }
-            if (chartUrl) {
-              contentHtml += '<div class="mt-3"><img src="' + chartUrl + '" alt="Chart" class="max-w-full rounded-lg shadow-sm" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><p class="text-xs text-red-500 hidden">Chart image unavailable</p></div>';
-            }
-            if (pdfUrl) contentHtml += '<div class="mt-3"><a href="' + pdfUrl + '" target="_blank" class="inline-flex items-center px-3 py-2 bg-red-50 text-red-700 rounded-lg hover:bg-red-100 transition"><svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-4 3 4 4-4 3 4z" clip-rule="evenodd"/></svg>View Report (PDF)</a></div>';
-            messageElement.innerHTML = botIcon + '<div class="bg-slate-200 rounded-lg p-3 max-w-lg">' + contentHtml + '</div>';
+  // ── Auto-resize textarea ──────────────────────────────────
+  msgInput.addEventListener('input', () => {
+    msgInput.style.height = 'auto';
+    msgInput.style.height = Math.min(msgInput.scrollHeight, 120) + 'px';
+  });
+
+  // ── Enter to send, Shift+Enter for newline ────────────────
+  msgInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      chatForm.dispatchEvent(new Event('submit'));
+    }
+  });
+
+  // ── Send quick prompt ─────────────────────────────────────
+  function sendQuick(text) {
+    msgInput.value = text;
+    chatForm.dispatchEvent(new Event('submit'));
+  }
+  window.sendQuick = sendQuick;
+
+  // ── Clear chat ────────────────────────────────────────────
+  function clearChat() {
+    const messages = chatArea.querySelectorAll('.message-row');
+    messages.forEach(m => m.remove());
+    emptyState.style.display = 'flex';
+    messageCount = 0;
+  }
+  window.clearChat = clearChat;
+
+  // ── Export chat (simple text dump) ───────────────────────
+  function exportChat() {
+    const messages = chatArea.querySelectorAll('.message-row');
+    let text = 'PHC Intelligence Bot — Session Export\n';
+    text += '======================================\n\n';
+    messages.forEach(row => {
+      const sender = row.classList.contains('user') ? 'Health Officer' : 'PHC Intelligence Bot';
+      const bubble = row.querySelector('.msg-bubble');
+      text += `[${sender}]\n${bubble ? bubble.innerText.trim() : ''}\n\n`;
+    });
+    const blob = new Blob([text], { type: 'text/plain' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'phc-intelligence-session-' + Date.now() + '.txt';
+    a.click();
+  }
+  window.exportChat = exportChat;
+
+  // ── Add a message to the chat ────────────────────────────
+  function addMessage(text, sender) {
+    // hide empty state on first message
+    if (messageCount === 0) emptyState.style.display = 'none';
+    messageCount++;
+
+    const now = new Date().toLocaleTimeString('en-KE', { hour: '2-digit', minute: '2-digit' });
+
+    // extract embedded data tags
+    let chartUrl = null, pdfUrl = null, tableData = null;
+    if (typeof text === 'string') {
+      const cM = text.match(/\[CHART:(.*?)\]/i);
+      const pM = text.match(/\[PDF:(.*?)\]/i);
+      const tM = text.match(/\[TABLE:([\s\S]*?)\]/i);
+      if (cM) { chartUrl = cM[1]; text = text.replace(cM[0], '').trim(); }
+      if (pM) { pdfUrl  = pM[1]; text = text.replace(pM[0], '').trim(); }
+      if (tM) { try { tableData = JSON.parse(tM[1]); text = text.replace(tM[0], '').trim(); } catch(e) {} }
+    }
+    if (!text) text = '';
+
+    const row = document.createElement('div');
+    row.classList.add('message-row', sender === 'user' ? 'user' : 'bot');
+
+    const userIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>`;
+    const botIcon  = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>`;
+
+    const senderLabel = sender === 'user' ? 'Health Officer' : 'PHC Intelligence Bot';
+    const avatarClass = sender === 'user' ? 'user' : 'bot';
+
+    // loading state
+    if (sender === 'loading') {
+      row.id = 'loading-row';
+      row.innerHTML = `
+        <div class="msg-avatar bot">${botIcon}</div>
+        <div class="msg-body">
+          <div class="msg-bubble bot">
+            <div class="typing-indicator">
+              <div class="typing-dot"></div>
+              <div class="typing-dot"></div>
+              <div class="typing-dot"></div>
+            </div>
+          </div>
+        </div>`;
+      chatArea.appendChild(row);
+      chatArea.scrollTop = chatArea.scrollHeight;
+      return row;
+    }
+
+    // parse content
+    let contentHtml = parseMarkdown(text);
+
+    // table
+    if (tableData && Array.isArray(tableData) && tableData.length > 0) {
+      const headers = Object.keys(tableData[0]);
+      let tHtml = '<div class="data-table-wrap"><table class="data-table"><thead><tr>';
+      tHtml += headers.map(h => `<th>${h}</th>`).join('');
+      tHtml += '</tr></thead><tbody>';
+      tableData.forEach(r => {
+        tHtml += '<tr>' + headers.map(h => {
+          const v = r[h] ?? '';
+          const isNum = typeof v === 'number' || /^\d+(\.\d+)?%?$/.test(String(v));
+          return `<td class="${isNum ? 'num' : ''}">${v}</td>`;
+        }).join('') + '</tr>';
+      });
+      tHtml += '</tbody></table></div>';
+      contentHtml += tHtml;
+    }
+
+    // chart
+    if (chartUrl) {
+      contentHtml += `<img src="${chartUrl}" alt="Chart" style="max-width:100%;border-radius:8px;margin-top:12px;box-shadow:var(--shadow-sm);" onerror="this.style.display='none'">`;
+    }
+
+    // pdf
+    if (pdfUrl) {
+      contentHtml += `<div style="margin-top:10px;"><a href="${pdfUrl}" target="_blank" class="attachment-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:14px;height:14px;stroke-width:2;"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>Download PDF Report</a></div>`;
+    }
+
+    // source tag for bot messages
+    if (sender === 'bot' && text.length > 20) {
+      contentHtml += `<div><span class="source-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="stroke-width:2;"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>Superset · ClickHouse · ${now}</span></div>`;
+    }
+
+    row.innerHTML = `
+      <div class="msg-avatar ${avatarClass}">${sender === 'user' ? userIcon : botIcon}</div>
+      <div class="msg-body">
+        <div class="msg-meta">
+          <span class="msg-meta-name">${senderLabel}</span>
+          <span class="msg-meta-time">${now}</span>
+        </div>
+        <div class="msg-bubble ${sender === 'user' ? 'user' : 'bot'}">${contentHtml}</div>
+      </div>`;
+
+    chatArea.appendChild(row);
+    chatArea.scrollTop = chatArea.scrollHeight;
+
+    // update recent queries
+    if (sender === 'user' && text.trim()) {
+      const item = document.createElement('div');
+      item.className = 'recent-query-item';
+      item.innerHTML = `<div class="recent-query-dot"></div><div class="recent-query-text">${text.substring(0, 80)}</div>`;
+      item.onclick = () => sendQuick(text);
+      recentEl.insertBefore(item, recentEl.firstChild);
+      if (recentEl.children.length > 8) recentEl.removeChild(recentEl.lastChild);
+    }
+
+    return row;
+  }
+
+  // ── Markdown parser ───────────────────────────────────────
+  function parseMarkdown(md) {
+    if (!md) return '';
+    let h = md
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/\*\*\*(.*?)\*\*\*/g, '<strong>$1</strong>')
+      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*(.*?)\*/g, '<em>$1</em>')
+      .replace(/^#{1,3}\s+(.+)$/gm, '<p style="font-weight:700;color:var(--text-primary);margin:14px 0 6px;">$1</p>');
+
+    // pipe tables → HTML with enhanced formatting
+    h = h.replace(/((?:\|[^\n]+\|\n?)+)/g, (match) => {
+      const rows = match.trim().split('\n').filter(r => r.trim() && !r.includes('|---'));
+      if (rows.length < 2) return match;
+      const headers = rows[0].split('|').filter(c => c.trim());
+      let t = '<div class="data-table-wrap"><table class="data-table"><thead><tr>';
+      t += headers.map(hh => `<th>${hh.trim()}</th>`).join('');
+      t += '</tr></thead><tbody>';
+      
+      // Detect column types for better formatting
+      const scoreColIndex = headers.findIndex(h => h.toLowerCase().includes('score'));
+      const perfColIndex = headers.findIndex(h => h.toLowerCase().includes('performance') || h.toLowerCase().includes('level'));
+      const gapColIndex = headers.findIndex(h => h.toLowerCase().includes('gap'));
+      const rankColIndex = headers.findIndex(h => h.toLowerCase() === 'rank');
+      
+      for (let i = 1; i < rows.length; i++) {
+        const cells = rows[i].split('|').filter(c => c.trim());
+        t += '<tr>';
+        for (let j = 0; j < cells.length; j++) {
+          let cellClass = '';
+          let cellContent = cells[j].trim();
+          
+          // Rank column
+          if (j === rankColIndex) {
+            cellClass = 'rank-cell';
           }
+          // Score column - add color based on value
+          else if (j === scoreColIndex) {
+            cellClass = 'num';
+            const scoreVal = parseFloat(cellContent);
+            if (!isNaN(scoreVal)) {
+              if (scoreVal >= 75) cellContent = `<span style="color:rgb(21,128,61);font-weight:700;">${cellContent}</span>`;
+              else if (scoreVal >= 70) cellContent = `<span style="color:rgb(29,78,216);font-weight:600;">${cellContent}</span>`;
+              else if (scoreVal >= 68) cellContent = `<span style="color:rgb(180,83,9);font-weight:600;">${cellContent}</span>`;
+              else cellContent = `<span style="color:rgb(185,28,28);font-weight:700;">${cellContent}</span>`;
+            }
+          }
+          // Performance level column - add badge
+          else if (j === perfColIndex) {
+            const perfLower = cellContent.toLowerCase();
+            let badgeClass = 'average';
+            if (perfLower.includes('excellent')) badgeClass = 'excellent';
+            else if (perfLower.includes('very good')) badgeClass = 'very-good';
+            else if (perfLower.includes('good')) badgeClass = 'good';
+            else if (perfLower.includes('below average')) badgeClass = 'below-average';
+            else if (perfLower.includes('poor')) badgeClass = 'poor';
+            else if (perfLower.includes('very poor')) badgeClass = 'very-poor';
+            else if (perfLower.includes('critical')) badgeClass = 'critical';
+            cellContent = `<span class="performance-badge ${badgeClass}">${cellContent}</span>`;
+          }
+          // Gap column - add positive/negative indicator
+          else if (j === gapColIndex) {
+            if (cellContent.includes('+')) cellClass = 'gap-positive';
+            else if (cellContent.includes('-')) cellClass = 'gap-negative';
+            else cellClass = 'gap-neutral';
+          }
+          // Default numeric columns
+          else {
+            const isNum = typeof cellContent === 'number' || /^\d+(\.\d+)?%?$/.test(cellContent);
+            if (isNum) cellClass = 'num';
+          }
+          
+          t += `<td${cellClass ? ` class="${cellClass}"` : ''}>${cellContent}</td>`;
         }
-        chatWindow.appendChild(messageElement);
-        chatWindow.scrollTop = chatWindow.scrollHeight;
-        return messageElement;
+        t += '</tr>';
       }
+      return t + '</tbody></table></div>';
+    });
 
-      async function handleSubmit(messageText) {
-        if (!messageText) return;
-        addMessage(messageText, "user");
-        messageInput.value = "";
-        sendButton.disabled = true;
-        errorMessageDiv.textContent = "";
-        const loadingIndicator = addMessage("...", "loading");
+    // bullets
+    const lines = h.split('\n');
+    let out = [], inList = false;
+    for (let i = 0; i < lines.length; i++) {
+      const l = lines[i];
+      const bulletMatch = l.match(/^\s*[-*•]\s+(.*)/);
+      const numMatch    = l.match(/^\s*\d+\.\s+(.*)/);
+      if (bulletMatch || numMatch) {
+        if (!inList) { out.push('<ul style="margin:10px 0;padding-left:18px;">'); inList = true; }
+        out.push(`<li style="margin:5px 0;">${(bulletMatch || numMatch)[1]}</li>`);
+      } else {
+        if (inList) { out.push('</ul>'); inList = false; }
+        out.push(l);
+      }
+    }
+    if (inList) out.push('</ul>');
+    h = out.join('\n');
+
+    // paragraphs
+    h = h.split(/\n\n+/).map(p => {
+      p = p.trim();
+      if (!p || p.startsWith('<')) return p;
+      return `<p>${p.replace(/\n/g, '<br>')}</p>`;
+    }).join('');
+
+    return h;
+  }
+
+  // ── Submit handler ────────────────────────────────────────
+  chatForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const text = msgInput.value.trim();
+    if (!text) return;
+
+    msgInput.value = '';
+    msgInput.style.height = 'auto';
+    sendBtn.disabled = true;
+    errorDiv.style.display = 'none';
+
+    addMessage(text, 'user');
+const loadingRow = addMessage('', 'loading');
+
+      // Set timeout for request (180 seconds for complex queries with multiple tool calls)
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 180000); // 180 second timeout
+
+      try {
+        const res = await fetch('/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            whatsapp_number: waInput.value.trim(),
+            message: text
+          }),
+          signal: controller.signal
+        });
+
+        clearTimeout(timeoutId);
+        loadingRow.remove();
+
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(err.error || `Server error ${res.status}`);
+        }
+
+        const data = await res.json();
+        let reply = data.response || data.error || 'No response received.';
+        
+        // Detect and handle raw tool call JSON (shouldn't happen, but defensive)
         try {
-          const response = await fetch("/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ whatsapp_number: whatsappNumberInput.value.trim(), message: messageText }) });
-          loadingIndicator.remove();
-          if (!response.ok) { const errorData = await response.json(); throw new Error(errorData.error || "HTTP error! Status: " + response.status); }
-          const data = await response.json();
-          let responseText = data.response || data.error || "No response received.";
-          if (data.chart_url) responseText += "[CHART:" + data.chart_url + "]";
-          if (data.pdf_url) responseText += "[PDF:" + data.pdf_url + "]";
-          if (data.table_data) responseText += "[TABLE:" + JSON.stringify(data.table_data) + "]";
-          addMessage(responseText, "bot");
-        } catch (error) {
-          console.error("Fetch error:", error);
-          const loading = document.getElementById("loading-indicator");
-          if (loading) loading.remove();
-          addMessage("Error: " + error.message + ". Please try again.", "bot");
-        } finally {
-          sendButton.disabled = false;
-          messageInput.focus();
+          const parsed = JSON.parse(reply);
+          if (parsed.type === 'function' && parsed.name && parsed.parameters) {
+            // This is a raw tool call - show a friendly message instead
+            console.warn('Received raw tool call JSON, showing friendly message');
+            reply = 'I encountered an issue processing your request. Please try rephrasing your question or check if the data source is available. Example: "Show me PHC performance data for Nakuru".';
+          }
+        } catch (e) {
+          // Not JSON, which is expected for normal responses
         }
-      }
+        
+        // Check if response is the generic "processing" message
+        if (reply === 'I\'m processing your request. Please try again in a moment.' || 
+            reply === 'I\'m processing your request with our data tools. Please wait a moment...') {
+          reply = 'I encountered an issue retrieving the data. This could be due to:\n\n• The data source being temporarily unavailable\n• The query needing more specific details\n\nPlease try:\n• Being more specific (e.g., "Show me ANC coverage for Nakuru by subcounty")\n• Checking your internet connection\n• Trying again in a few moments';
+        }
+        
+        if (data.chart_url)  reply += `[CHART:${data.chart_url}]`;
+        if (data.pdf_url)    reply += `[PDF:${data.pdf_url}]`;
+        if (data.table_data) reply += `[TABLE:${JSON.stringify(data.table_data)}]`;
 
-      chatForm.addEventListener("submit", (e) => { e.preventDefault(); handleSubmit(messageInput.value.trim()); });
-      window.sendQuickPrompt = function(prompt) { handleSubmit(prompt); };
-    </script>
-  </body>
+        addMessage(reply, 'bot');
+
+      } catch (err) {
+        const ld = document.getElementById('loading-row');
+        if (ld) ld.remove();
+        
+        let errorMsg = 'Something went wrong. ';
+        if (err.name === 'AbortError') {
+          errorMsg = 'The request is taking longer than 3 minutes. The data source may be processing a very complex query or experiencing high load. Please try again with a more specific question, or contact support if the issue persists.';
+        } else {
+          errorMsg += err.message;
+        }
+        
+        errorDiv.textContent = 'Error: ' + errorMsg;
+        errorDiv.style.display = 'block';
+        addMessage(errorMsg, 'bot');
+      } finally {
+        clearTimeout(timeoutId);
+        sendBtn.disabled = false;
+        msgInput.focus();
+      }
+  });
+
+  // ── Focus input on load ───────────────────────────────────
+  msgInput.focus();
+</script>
+</body>
 </html>

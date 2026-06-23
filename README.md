@@ -5,6 +5,7 @@ A comprehensive AI-powered health information system that uses WhatsApp as a com
 ## Overview
 
 This system integrates:
+
 - **FastAPI** backend for API endpoints
 - **LangGraph** for stateful AI agent workflows
 - **WhatsApp Business API** for user communication
@@ -16,7 +17,7 @@ This system integrates:
 
 ## Architecture
 
-```
+```text
 User (WhatsApp) → Webhook → FastAPI → RabbitMQ → Worker → AI Agent → Tools → Databases
                                                         ↓
                                                     Superset (Visualizations)
@@ -25,7 +26,7 @@ User (WhatsApp) → Webhook → FastAPI → RabbitMQ → Worker → AI Agent →
 ## Services & Ports
 
 | Service | Port | Description |
-|---------|------|-------------|
+| ------- | ---- | ----------- |
 | FastAPI App | 8003 (dev) / 8001 (docker) | Main API server |
 | PostgreSQL | 5433 | User and session data |
 | RabbitMQ | 5673 / 15673 | Message queue + management UI |
@@ -48,6 +49,7 @@ User (WhatsApp) → Webhook → FastAPI → RabbitMQ → Worker → AI Agent →
 ```
 
 This script automatically:
+
 1. Starts all Docker services
 2. Sets environment variables
 3. Seeds sample data into ClickHouse
@@ -57,39 +59,45 @@ This script automatically:
 ### Manual Setup
 
 1. **Start Docker services:**
+
 ```powershell
 docker-compose up -d postgres rabbitmq clickhouse superset-db superset
 ```
 
 2. **Install Python dependencies:**
+
 ```powershell
 pip install -r requirements.txt
 ```
 
 3. **Configure environment variables:**
 Copy `.env.example` to `.env` and update credentials:
+
 ```powershell
 cp .env.example .env
 ```
 
 4. **Seed ClickHouse data:**
+
 ```powershell
 python scripts/seed_data.py
 ```
 
 5. **Start the FastAPI server:**
+
 ```powershell
 python -m uvicorn main:app --reload --host 0.0.0.0 --port 8003
 ```
 
 6. **Start the worker:**
+
 ```powershell
 python -m app.redis.message_processor
 ```
 
 ## Project Structure
 
-```
+```text
 PHC_Chatbot-main/
 ├── main.py                 # FastAPI application entry point
 ├── docker-compose.yml      # Docker services configuration
@@ -149,7 +157,7 @@ PHC_Chatbot-main/
 ## API Endpoints
 
 | Endpoint | Method | Description |
-|----------|--------|-------------|
+| -------- | ------ | ----------- |
 | `/` | GET | Landing page |
 | `/chat` | POST | Direct chat endpoint |
 | `/webhook` | GET/POST | WhatsApp webhook (verify + receive) |
@@ -188,14 +196,17 @@ SUPERSET_PASSWORD=admin
 ## Stopping Services
 
 ### If using run_local.ps1
+
 Close the PowerShell window or press any key when prompted.
 
 ### If using Docker manually
+
 ```powershell
 docker-compose down
 ```
 
 ### Stop background jobs (PowerShell)
+
 ```powershell
 Get-Job | Stop-Job; Get-Job | Remove-Job
 ```
@@ -231,19 +242,23 @@ python scripts/seed_data.py
 ## Troubleshooting
 
 ### Docker services not starting
+
 ```powershell
 docker-compose logs -f
 docker-compose down && docker-compose up -d
 ```
 
 ### "Idle in transaction" errors
+
 The application now uses proper transaction management with context managers. Each service operation commits automatically.
 
 ### ClickHouse connection refused
+
 Ensure ClickHouse container is running: `docker-compose ps`
 Check credentials in `.env` match `CLICKHOUSE_PASSWORD` in docker-compose.yml
 
 ### WhatsApp webhook not receiving messages
+
 1. Verify webhook URL is HTTPS (use ngrok for local dev)
 2. Check webhook verification token matches `WHATSAPP_VERIFY_TOKEN`
 3. Ensure `PHONE_NUMBER_ID` is correct
@@ -256,3 +271,4 @@ Proprietary - PHC Project
 
 PHC Project
 PLOT NO. 209/184 LOWER HILL ROAD, NAIROBI, Nairobi, KE
+

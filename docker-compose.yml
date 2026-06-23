@@ -43,6 +43,7 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+      start_period: 60s
     <<: *common-env
 
   clickhouse:
@@ -64,6 +65,7 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+      start_period: 60s
     <<: *common-env
 
   superset-db:
@@ -116,25 +118,53 @@ services:
     restart: unless-stopped
     ports:
       - "8001:8000"
+    environment:
+      - OPENAI_API_KEY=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
+      - NVIDIA_BASE_URL=https://integrate.api.nvidia.com/v1
+      - NVIDIA_MODEL=moonshotai/kimi-k2.6
+      - WHATSAPP_ACCESS_TOKEN=EAAXA0NjA72YBRiqJ6JIEXoSZAZAdIFJZB7mZCDb2TkikZCRwogi2yj83FTaR2lCE082guNAUZCyslM4isecSd4Y2n9e7kk9L8le6HfK40hdWT5a9wXjeK8vRepKYZBWwIPdZBt5bnTuKZBf7C07kbcZBU62iYSgrPrWEe1yVSgJGZABXnJthkyUQed4BYgBSHCZBYwZCHUfypf1xgWIKNQxGNpdIHSlcrbvZAFnTgRKVVhD3ADRtMjw13WxJTX1rmpX3cLuG3T1PamYiZCDVsCGOoAMBggI
+      - WHATSAPP_VERIFY_TOKEN=phc_webhook_verify_2024
+      - PHONE_NUMBER_ID=1121071577762932
+      - CLICKHOUSE_HOST=clickhouse
+      - CLICKHOUSE_PORT=8123
+      - CLICKHOUSE_USERNAME=default
+      - CLICKHOUSE_PASSWORD=iconic2003
+      - DATABASE_URL=postgresql://user:password@phc-postgres:5432/phc_db
+      - RABBITMQ_URL=amqp://user:password@rabbitmq/
     command: ["gunicorn", "-k", "uvicorn.workers.UvicornWorker", "-w", "2", "--max-requests", "500", "--max-requests-jitter", "100", "-b", "0.0.0.0:8000", "main:app"]
     depends_on:
       rabbitmq:
         condition: service_healthy
       clickhouse:
         condition: service_healthy
-    <<: *common-env
+    networks:
+      - phc_network
 
   worker:
     build: .
     container_name: phc-worker
     restart: unless-stopped
+    environment:
+      - OPENAI_API_KEY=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
+      - NVIDIA_BASE_URL=https://integrate.api.nvidia.com/v1
+      - NVIDIA_MODEL=moonshotai/kimi-k2.6
+      - WHATSAPP_ACCESS_TOKEN=EAAXA0NjA72YBRiqJ6JIEXoSZAZAdIFJZB7mZCDb2TkikZCRwogi2yj83FTaR2lCE082guNAUZCyslM4isecSd4Y2n9e7kk9L8le6HfK40hdWT5a9wXjeK8vRepKYZBWwIPdZBt5bnTuKZBf7C07kbcZBU62iYSgrPrWEe1yVSgJGZABXnJthkyUQed4BYgBSHCZBYwZCHUfypf1xgWIKNQxGNpdIHSlcrbvZAFnTgRKVVhD3ADRtMjw13WxJTX1rmpX3cLuG3T1PamYiZCDVsCGOoAMBggI
+      - WHATSAPP_VERIFY_TOKEN=phc_webhook_verify_2024
+      - PHONE_NUMBER_ID=1121071577762932
+      - CLICKHOUSE_HOST=clickhouse
+      - CLICKHOUSE_PORT=8123
+      - CLICKHOUSE_USERNAME=default
+      - CLICKHOUSE_PASSWORD=iconic2003
+      - DATABASE_URL=postgresql://user:password@phc-postgres:5432/phc_db
+      - RABBITMQ_URL=amqp://user:password@rabbitmq/
     command: ["python3", "-m", "app.redis.message_processor"]
     depends_on:
       rabbitmq:
         condition: service_healthy
       clickhouse:
         condition: service_healthy
-    <<: *common-env
+    networks:
+      - phc_network
 
 networks:
   phc_network:

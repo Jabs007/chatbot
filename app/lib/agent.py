@@ -575,15 +575,17 @@ class PHCAgent:
                 # Default to Nakuru
                 return await self._direct_database_query('nakuru', 'subcounty', user_message, user_context)
         
-        # Staffing queries - use same path as ANC (phc_imputed_scores_1 has staffing data)
+        # Staffing queries - use Superset charts that have facility-level staffing data
+        # Nakuru: Chart 610 "Staffing Levels by Facility"
+        # Trans Nzoia: Charts 521 "By Ownership (Staffing)" and 549 "By Level of Care (Staffing)"
         if 'staff' in user_msg_lower or 'human resource' in user_msg_lower or 'hr ' in user_msg_lower or 'worker' in user_msg_lower:
-            print(f"=== DIRECT DB PATH: Staffing query (using ANC path) ===")
+            print(f"=== FAST PATH TRIGGERED: Staffing query (using Superset charts) ===")
             if 'trans nzoia' in user_msg_lower or 'transnzoia' in user_msg_lower:
-                return await self._direct_database_query('transnzoia', 'subcounty', user_message, user_context)
-            elif 'nakuru' in user_msg_lower:
-                return await self._direct_database_query('nakuru', 'subcounty', user_message, user_context)
+                # Trans Nzoia: Use staffing charts (521, 549)
+                return await self._direct_superset_read(21, [521, 549], user_message, user_context)
             else:
-                return await self._direct_database_query('nakuru', 'subcounty', user_message, user_context)
+                # Nakuru: Use Staffing Levels by Facility chart (610)
+                return await self._direct_superset_read(22, [610], user_message, user_context)
         
         # Equipment availability queries - use charts 583, 586, 609 directly
         # Only trigger for explicit equipment/supplies queries
